@@ -1,0 +1,416 @@
+{
+  "class_display_name": "Pigments",
+  "class_name": "PluginDevice",
+  "name": "Pigments",
+  "parameters": [
+    {
+      "index": 0,
+      "name": "Device On",
+      "min": 0.0,
+      "max": 1.0,
+      "is_quantized": true,
+      "value_items": [
+        "Off",
+        "On"
+      ],
+      "toggle": true,
+      "toggle_on_at": "max",
+      "texts_min_max": [
+        "Off",
+        "On"
+      ]
+    },
+    {
+      "index": 1,
+      "name": "Macro 1",
+      "min": 0.0,
+      "max": 1.0,
+      "is_quantized": false,
+      "value_items": [],
+      "toggle": false,
+      "toggle_on_at": null,
+      "texts_min_max": [
+        "0.000",
+        "1.00"
+      ]
+    },
+    {
+      "index": 2,
+      "name": "Macro 2",
+      "min": 0.0,
+      "max": 1.0,
+      "is_quantized": false,
+      "value_items": [],
+      "toggle": false,
+      "toggle_on_at": null,
+      "texts_min_max": [
+        "0.000",
+        "1.00"
+      ]
+    },
+    {
+      "index": 3,
+      "name": "Macro 3",
+      "min": 0.0,
+      "max": 1.0,
+      "is_quantized": false,
+      "value_items": [],
+      "toggle": false,
+      "toggle_on_at": null,
+      "texts_min_max": [
+        "0.000",
+        "1.00"
+      ]
+    },
+    {
+      "index": 4,
+      "name": "Macro 4",
+      "min": 0.0,
+      "max": 1.0,
+      "is_quantized": false,
+      "value_items": [],
+      "toggle": false,
+      "toggle_on_at": null,
+      "texts_min_max": [
+        "0.000",
+        "1.00"
+      ]
+    },
+    {
+      "index": 5,
+      "name": "Coarse",
+      "min": 0.0,
+      "max": 1.0,
+      "is_quantized": false,
+      "value_items": [],
+      "toggle": false,
+      "toggle_on_at": null,
+      "texts_min_max": [
+        "-60 st",
+        "60 st"
+      ]
+    },
+    {
+      "index": 6,
+      "name": "Wavetable 1 Unison Voices",
+      "min": 0.0,
+      "max": 1.0,
+      "is_quantized": false,
+      "value_items": [],
+      "toggle": false,
+      "toggle_on_at": null,
+      "texts_min_max": [
+        "1.00",
+        "8.00"
+      ]
+    },
+    {
+      "index": 7,
+      "name": "Coarse",
+      "min": 0.0,
+      "max": 1.0,
+      "is_quantized": false,
+      "value_items": [],
+      "toggle": false,
+      "toggle_on_at": null,
+      "texts_min_max": [
+        "-60 st",
+        "60 st"
+      ]
+    },
+    {
+      "index": 8,
+      "name": "Analog 2 Unison Voices",
+      "min": 0.0,
+      "max": 1.0,
+      "is_quantized": false,
+      "value_items": [],
+      "toggle": false,
+      "toggle_on_at": null,
+      "texts_min_max": [
+        "1.00",
+        "8.00"
+      ]
+    },
+    {
+      "index": 9,
+      "name": "F1 On/Off",
+      "min": 0.0,
+      "max": 1.0,
+      "is_quantized": false,
+      "value_items": [],
+      "toggle": false,
+      "toggle_on_at": null,
+      "texts_min_max": [
+        "On",
+        "Off"
+      ]
+    },
+    {
+      "index": 10,
+      "name": "F1 Volume",
+      "min": 0.0,
+      "max": 1.0,
+      "is_quantized": false,
+      "value_items": [],
+      "toggle": false,
+      "toggle_on_at": null,
+      "texts_min_max": [
+        "-70.0 dB",
+        "12.0 dB"
+      ]
+    },
+    {
+      "index": 11,
+      "name": "F1 Cutoff",
+      "min": 0.0,
+      "max": 1.0,
+      "is_quantized": false,
+      "value_items": [],
+      "toggle": false,
+      "toggle_on_at": null,
+      "texts_min_max": [
+        "20.0 Hz",
+        "20000 Hz"
+      ]
+    },
+    {
+      "index": 12,
+      "name": "F1 Resonance",
+      "min": 0.0,
+      "max": 1.0,
+      "is_quantized": false,
+      "value_items": [],
+      "toggle": false,
+      "toggle_on_at": null,
+      "texts_min_max": [
+        "0.000",
+        "1.00"
+      ]
+    },
+    {
+      "index": 13,
+      "name": "F2 On/Off",
+      "min": 0.0,
+      "max": 1.0,
+      "is_quantized": false,
+      "value_items": [],
+      "toggle": false,
+      "toggle_on_at": null,
+      "texts_min_max": [
+        "On",
+        "Off"
+      ]
+    },
+    {
+      "index": 14,
+      "name": "F2 Volume",
+      "min": 0.0,
+      "max": 1.0,
+      "is_quantized": false,
+      "value_items": [],
+      "toggle": false,
+      "toggle_on_at": null,
+      "texts_min_max": [
+        "-70.0 dB",
+        "12.0 dB"
+      ]
+    },
+    {
+      "index": 15,
+      "name": "F2 Cutoff",
+      "min": 0.0,
+      "max": 1.0,
+      "is_quantized": false,
+      "value_items": [],
+      "toggle": false,
+      "toggle_on_at": null,
+      "texts_min_max": [
+        "20.0 Hz",
+        "20000 Hz"
+      ]
+    },
+    {
+      "index": 16,
+      "name": "F2 Resonance",
+      "min": 0.0,
+      "max": 1.0,
+      "is_quantized": false,
+      "value_items": [],
+      "toggle": false,
+      "toggle_on_at": null,
+      "texts_min_max": [
+        "0.000",
+        "1.00"
+      ]
+    },
+    {
+      "index": 17,
+      "name": "Env Amp Attack",
+      "min": 0.0,
+      "max": 1.0,
+      "is_quantized": false,
+      "value_items": [],
+      "toggle": false,
+      "toggle_on_at": null,
+      "texts_min_max": [
+        "0.000 ms",
+        "20000 ms"
+      ]
+    },
+    {
+      "index": 18,
+      "name": "Env Amp Decay",
+      "min": 0.0,
+      "max": 1.0,
+      "is_quantized": false,
+      "value_items": [],
+      "toggle": false,
+      "toggle_on_at": null,
+      "texts_min_max": [
+        "0.001 s",
+        "20.0 s"
+      ]
+    },
+    {
+      "index": 19,
+      "name": "Env Amp Sustain",
+      "min": 0.0,
+      "max": 1.0,
+      "is_quantized": false,
+      "value_items": [],
+      "toggle": false,
+      "toggle_on_at": null,
+      "texts_min_max": [
+        "0.000",
+        "1.00"
+      ]
+    },
+    {
+      "index": 20,
+      "name": "Env Amp Release",
+      "min": 0.0,
+      "max": 1.0,
+      "is_quantized": false,
+      "value_items": [],
+      "toggle": false,
+      "toggle_on_at": null,
+      "texts_min_max": [
+        "0.001 s",
+        "20.0 s"
+      ]
+    },
+    {
+      "index": 21,
+      "name": "Env 2 Attack",
+      "min": 0.0,
+      "max": 1.0,
+      "is_quantized": false,
+      "value_items": [],
+      "toggle": false,
+      "toggle_on_at": null,
+      "texts_min_max": [
+        "0.000 ms",
+        "20000 ms"
+      ]
+    },
+    {
+      "index": 22,
+      "name": "Env 2 Decay",
+      "min": 0.0,
+      "max": 1.0,
+      "is_quantized": false,
+      "value_items": [],
+      "toggle": false,
+      "toggle_on_at": null,
+      "texts_min_max": [
+        "0.001 s",
+        "20.0 s"
+      ]
+    },
+    {
+      "index": 23,
+      "name": "Env 2 Sustain",
+      "min": 0.0,
+      "max": 1.0,
+      "is_quantized": false,
+      "value_items": [],
+      "toggle": false,
+      "toggle_on_at": null,
+      "texts_min_max": [
+        "0.000",
+        "1.00"
+      ]
+    },
+    {
+      "index": 24,
+      "name": "Env 2 Release",
+      "min": 0.0,
+      "max": 1.0,
+      "is_quantized": false,
+      "value_items": [],
+      "toggle": false,
+      "toggle_on_at": null,
+      "texts_min_max": [
+        "0.001 s",
+        "20.0 s"
+      ]
+    },
+    {
+      "index": 25,
+      "name": "Env 3 Attack",
+      "min": 0.0,
+      "max": 1.0,
+      "is_quantized": false,
+      "value_items": [],
+      "toggle": false,
+      "toggle_on_at": null,
+      "texts_min_max": [
+        "0.000 ms",
+        "20000 ms"
+      ]
+    },
+    {
+      "index": 26,
+      "name": "Env 3 Decay",
+      "min": 0.0,
+      "max": 1.0,
+      "is_quantized": false,
+      "value_items": [],
+      "toggle": false,
+      "toggle_on_at": null,
+      "texts_min_max": [
+        "0.001 s",
+        "20.0 s"
+      ]
+    },
+    {
+      "index": 27,
+      "name": "Env 3 Sustain",
+      "min": 0.0,
+      "max": 1.0,
+      "is_quantized": false,
+      "value_items": [],
+      "toggle": false,
+      "toggle_on_at": null,
+      "texts_min_max": [
+        "0.000",
+        "1.00"
+      ]
+    },
+    {
+      "index": 28,
+      "name": "Env 3 Release",
+      "min": 0.0,
+      "max": 1.0,
+      "is_quantized": false,
+      "value_items": [],
+      "toggle": false,
+      "toggle_on_at": null,
+      "texts_min_max": [
+        "0.001 s",
+        "20.0 s"
+      ]
+    }
+  ]
+}

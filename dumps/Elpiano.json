@@ -1,0 +1,379 @@
+{
+  "class_display_name": "Elpiano",
+  "class_name": "PluginDevice",
+  "name": "Elpiano",
+  "parameters": [
+    {
+      "index": 0,
+      "name": "Device On",
+      "min": 0.0,
+      "max": 1.0,
+      "is_quantized": true,
+      "value_items": [
+        "Off",
+        "On"
+      ],
+      "toggle": true
+    },
+    {
+      "index": 1,
+      "name": "Bass",
+      "min": 0.0,
+      "max": 1.0,
+      "is_quantized": false,
+      "value_items": [],
+      "toggle": false
+    },
+    {
+      "index": 2,
+      "name": "Treble",
+      "min": 0.0,
+      "max": 1.0,
+      "is_quantized": false,
+      "value_items": [],
+      "toggle": false
+    },
+    {
+      "index": 3,
+      "name": "Drive",
+      "min": 0.0,
+      "max": 1.0,
+      "is_quantized": false,
+      "value_items": [],
+      "toggle": false
+    },
+    {
+      "index": 4,
+      "name": "Chorus Bypass",
+      "min": 0.0,
+      "max": 1.0,
+      "is_quantized": false,
+      "value_items": [],
+      "toggle": true
+    },
+    {
+      "index": 5,
+      "name": "Chorus Depth",
+      "min": 0.0,
+      "max": 1.0,
+      "is_quantized": false,
+      "value_items": [],
+      "toggle": false
+    },
+    {
+      "index": 6,
+      "name": "Chorus Rate",
+      "min": 0.0,
+      "max": 1.0,
+      "is_quantized": false,
+      "value_items": [],
+      "toggle": false
+    },
+    {
+      "index": 7,
+      "name": "Chorus Width",
+      "min": 0.0,
+      "max": 1.0,
+      "is_quantized": false,
+      "value_items": [],
+      "toggle": false
+    },
+    {
+      "index": 8,
+      "name": "Vibrato Bypass",
+      "min": 0.0,
+      "max": 1.0,
+      "is_quantized": false,
+      "value_items": [],
+      "toggle": true
+    },
+    {
+      "index": 9,
+      "name": "Vibrato Depth",
+      "min": 0.0,
+      "max": 1.0,
+      "is_quantized": false,
+      "value_items": [],
+      "toggle": false
+    },
+    {
+      "index": 10,
+      "name": "Vibrato Rate",
+      "min": 0.0,
+      "max": 1.0,
+      "is_quantized": false,
+      "value_items": [],
+      "toggle": false
+    },
+    {
+      "index": 11,
+      "name": "Vibrato Shape",
+      "min": 0.0,
+      "max": 1.0,
+      "is_quantized": false,
+      "value_items": [],
+      "toggle": false
+    },
+    {
+      "index": 12,
+      "name": "Vibrato Width",
+      "min": 0.0,
+      "max": 1.0,
+      "is_quantized": false,
+      "value_items": [],
+      "toggle": false
+    },
+    {
+      "index": 13,
+      "name": "Tremolo Bypass",
+      "min": 0.0,
+      "max": 1.0,
+      "is_quantized": false,
+      "value_items": [],
+      "toggle": true
+    },
+    {
+      "index": 14,
+      "name": "Tremolo Depth",
+      "min": 0.0,
+      "max": 1.0,
+      "is_quantized": false,
+      "value_items": [],
+      "toggle": false
+    },
+    {
+      "index": 15,
+      "name": "Tremolo Rate",
+      "min": 0.0,
+      "max": 1.0,
+      "is_quantized": false,
+      "value_items": [],
+      "toggle": false
+    },
+    {
+      "index": 16,
+      "name": "Tremolo Shape",
+      "min": 0.0,
+      "max": 1.0,
+      "is_quantized": false,
+      "value_items": [],
+      "toggle": false
+    },
+    {
+      "index": 17,
+      "name": "Tremolo Width",
+      "min": 0.0,
+      "max": 1.0,
+      "is_quantized": false,
+      "value_items": [],
+      "toggle": false
+    },
+    {
+      "index": 18,
+      "name": "Phaser Bypass",
+      "min": 0.0,
+      "max": 1.0,
+      "is_quantized": false,
+      "value_items": [],
+      "toggle": true
+    },
+    {
+      "index": 19,
+      "name": "Phaser Depth",
+      "min": 0.0,
+      "max": 1.0,
+      "is_quantized": false,
+      "value_items": [],
+      "toggle": false
+    },
+    {
+      "index": 20,
+      "name": "Phaser Rate",
+      "min": 0.0,
+      "max": 1.0,
+      "is_quantized": false,
+      "value_items": [],
+      "toggle": false
+    },
+    {
+      "index": 21,
+      "name": "Phaser Width",
+      "min": 0.0,
+      "max": 1.0,
+      "is_quantized": false,
+      "value_items": [],
+      "toggle": false
+    },
+    {
+      "index": 22,
+      "name": "Phaser Mix",
+      "min": 0.0,
+      "max": 1.0,
+      "is_quantized": false,
+      "value_items": [],
+      "toggle": false
+    },
+    {
+      "index": 23,
+      "name": "Delay Bypass",
+      "min": 0.0,
+      "max": 1.0,
+      "is_quantized": false,
+      "value_items": [],
+      "toggle": true
+    },
+    {
+      "index": 24,
+      "name": "Delay Filter Type",
+      "min": 0.0,
+      "max": 1.0,
+      "is_quantized": false,
+      "value_items": [],
+      "toggle": true
+    },
+    {
+      "index": 25,
+      "name": "Delay Filter Cutoff",
+      "min": 0.0,
+      "max": 1.0,
+      "is_quantized": false,
+      "value_items": [],
+      "toggle": false
+    },
+    {
+      "index": 26,
+      "name": "Delay Filter Resonance",
+      "min": 0.0,
+      "max": 1.0,
+      "is_quantized": false,
+      "value_items": [],
+      "toggle": false
+    },
+    {
+      "index": 27,
+      "name": "Delay Feedback",
+      "min": 0.0,
+      "max": 1.0,
+      "is_quantized": false,
+      "value_items": [],
+      "toggle": false
+    },
+    {
+      "index": 28,
+      "name": "Delay Time",
+      "min": 0.0,
+      "max": 1.0,
+      "is_quantized": false,
+      "value_items": [],
+      "toggle": false
+    },
+    {
+      "index": 29,
+      "name": "Delay Sync",
+      "min": 0.0,
+      "max": 1.0,
+      "is_quantized": false,
+      "value_items": [],
+      "toggle": false
+    },
+    {
+      "index": 30,
+      "name": "Delay Width",
+      "min": 0.0,
+      "max": 1.0,
+      "is_quantized": false,
+      "value_items": [],
+      "toggle": false
+    },
+    {
+      "index": 31,
+      "name": "Delay Level",
+      "min": 0.0,
+      "max": 1.0,
+      "is_quantized": false,
+      "value_items": [],
+      "toggle": false
+    },
+    {
+      "index": 32,
+      "name": "Reverb Bypass",
+      "min": 0.0,
+      "max": 1.0,
+      "is_quantized": false,
+      "value_items": [],
+      "toggle": true
+    },
+    {
+      "index": 33,
+      "name": "Reverb Decay Time",
+      "min": 0.0,
+      "max": 1.0,
+      "is_quantized": false,
+      "value_items": [],
+      "toggle": false
+    },
+    {
+      "index": 34,
+      "name": "Reverb Width",
+      "min": 0.0,
+      "max": 1.0,
+      "is_quantized": false,
+      "value_items": [],
+      "toggle": false
+    },
+    {
+      "index": 35,
+      "name": "Reverb Level",
+      "min": 0.0,
+      "max": 1.0,
+      "is_quantized": false,
+      "value_items": [],
+      "toggle": false
+    },
+    {
+      "index": 36,
+      "name": "Cabinet Bypass",
+      "min": 0.0,
+      "max": 1.0,
+      "is_quantized": false,
+      "value_items": [],
+      "toggle": true
+    },
+    {
+      "index": 37,
+      "name": "Room Bypass",
+      "min": 0.0,
+      "max": 1.0,
+      "is_quantized": false,
+      "value_items": [],
+      "toggle": true
+    },
+    {
+      "index": 38,
+      "name": "Room Width",
+      "min": 0.0,
+      "max": 1.0,
+      "is_quantized": false,
+      "value_items": [],
+      "toggle": false
+    },
+    {
+      "index": 39,
+      "name": "Room Mix",
+      "min": 0.0,
+      "max": 1.0,
+      "is_quantized": false,
+      "value_items": [],
+      "toggle": false
+    },
+    {
+      "index": 40,
+      "name": "Output Gain",
+      "min": 0.0,
+      "max": 1.0,
+      "is_quantized": false,
+      "value_items": [],
+      "toggle": false
+    }
+  ]
+}

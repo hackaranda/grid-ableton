@@ -1,0 +1,491 @@
+{
+  "class_display_name": "Delay",
+  "class_name": "Delay",
+  "name": "Delay",
+  "parameters": [
+    {
+      "index": 0,
+      "name": "Device On",
+      "min": 0.0,
+      "max": 1.0,
+      "is_quantized": true,
+      "value_items": [
+        "Off",
+        "On"
+      ],
+      "toggle": true,
+      "toggle_on_at": "max",
+      "texts_min_max": [
+        "Off",
+        "On"
+      ],
+      "texts_sampled": [
+        "Off",
+        "On",
+        "On",
+        "On",
+        "On"
+      ]
+    },
+    {
+      "index": 1,
+      "name": "Delay Mode",
+      "min": 0.0,
+      "max": 2.0,
+      "is_quantized": true,
+      "value_items": [
+        "Repitch",
+        "Fade",
+        "Jump"
+      ],
+      "toggle": false,
+      "toggle_on_at": null,
+      "texts_min_max": [
+        "Repitch",
+        "Jump"
+      ],
+      "texts_sampled": [
+        "Repitch",
+        "Repitch",
+        "Fade",
+        "Fade",
+        "Jump"
+      ]
+    },
+    {
+      "index": 2,
+      "name": "Link",
+      "min": 0.0,
+      "max": 1.0,
+      "is_quantized": true,
+      "value_items": [
+        "Off",
+        "On"
+      ],
+      "toggle": true,
+      "toggle_on_at": "max",
+      "texts_min_max": [
+        "Off",
+        "On"
+      ],
+      "texts_sampled": [
+        "Off",
+        "On",
+        "On",
+        "On",
+        "On"
+      ]
+    },
+    {
+      "index": 3,
+      "name": "Ping Pong",
+      "min": 0.0,
+      "max": 1.0,
+      "is_quantized": true,
+      "value_items": [
+        "Off",
+        "On"
+      ],
+      "toggle": true,
+      "toggle_on_at": "max",
+      "texts_min_max": [
+        "Off",
+        "On"
+      ],
+      "texts_sampled": [
+        "Off",
+        "On",
+        "On",
+        "On",
+        "On"
+      ]
+    },
+    {
+      "index": 4,
+      "name": "L Sync",
+      "min": 0.0,
+      "max": 1.0,
+      "is_quantized": true,
+      "value_items": [
+        "Off",
+        "On"
+      ],
+      "toggle": true,
+      "toggle_on_at": "max",
+      "texts_min_max": [
+        "Off",
+        "On"
+      ],
+      "texts_sampled": [
+        "Off",
+        "On",
+        "On",
+        "On",
+        "On"
+      ]
+    },
+    {
+      "index": 5,
+      "name": "R Sync",
+      "min": 0.0,
+      "max": 1.0,
+      "is_quantized": true,
+      "value_items": [
+        "Off",
+        "On"
+      ],
+      "toggle": true,
+      "toggle_on_at": "max",
+      "texts_min_max": [
+        "Off",
+        "On"
+      ],
+      "texts_sampled": [
+        "Off",
+        "On",
+        "On",
+        "On",
+        "On"
+      ]
+    },
+    {
+      "index": 6,
+      "name": "L Time",
+      "min": 0.0,
+      "max": 1.0,
+      "is_quantized": false,
+      "value_items": [],
+      "toggle": false,
+      "toggle_on_at": null,
+      "texts_min_max": [
+        "1.00 ms",
+        "5.00 s"
+      ],
+      "texts_sampled": [
+        "1.00 ms",
+        "5.88 ms",
+        "157 ms",
+        "1.19 s",
+        "5.00 s"
+      ]
+    },
+    {
+      "index": 7,
+      "name": "R Time",
+      "min": 0.0,
+      "max": 1.0,
+      "is_quantized": false,
+      "value_items": [],
+      "toggle": false,
+      "toggle_on_at": null,
+      "texts_min_max": [
+        "1.00 ms",
+        "5.00 s"
+      ],
+      "texts_sampled": [
+        "1.00 ms",
+        "5.88 ms",
+        "157 ms",
+        "1.19 s",
+        "5.00 s"
+      ]
+    },
+    {
+      "index": 8,
+      "name": "L 16th",
+      "min": 0.0,
+      "max": 7.0,
+      "is_quantized": true,
+      "value_items": [
+        "1",
+        "2",
+        "3",
+        "4",
+        "5",
+        "6",
+        "8",
+        "16"
+      ],
+      "toggle": false,
+      "toggle_on_at": null,
+      "texts_min_max": [
+        "1",
+        "16"
+      ],
+      "texts_sampled": [
+        "1",
+        "2",
+        "4",
+        "6",
+        "16"
+      ]
+    },
+    {
+      "index": 9,
+      "name": "R 16th",
+      "min": 0.0,
+      "max": 7.0,
+      "is_quantized": true,
+      "value_items": [
+        "1",
+        "2",
+        "3",
+        "4",
+        "5",
+        "6",
+        "8",
+        "16"
+      ],
+      "toggle": false,
+      "toggle_on_at": null,
+      "texts_min_max": [
+        "1",
+        "16"
+      ],
+      "texts_sampled": [
+        "1",
+        "2",
+        "4",
+        "6",
+        "16"
+      ]
+    },
+    {
+      "index": 10,
+      "name": "L Offset",
+      "min": 0.0,
+      "max": 1.0,
+      "is_quantized": false,
+      "value_items": [],
+      "toggle": false,
+      "toggle_on_at": null,
+      "texts_min_max": [
+        "-33 %",
+        "33 %"
+      ],
+      "texts_sampled": [
+        "-33 %",
+        "-17 %",
+        "0.0 %",
+        "17 %",
+        "33 %"
+      ]
+    },
+    {
+      "index": 11,
+      "name": "R Offset",
+      "min": 0.0,
+      "max": 1.0,
+      "is_quantized": false,
+      "value_items": [],
+      "toggle": false,
+      "toggle_on_at": null,
+      "texts_min_max": [
+        "-33 %",
+        "33 %"
+      ],
+      "texts_sampled": [
+        "-33 %",
+        "-17 %",
+        "0.0 %",
+        "17 %",
+        "33 %"
+      ]
+    },
+    {
+      "index": 12,
+      "name": "Feedback",
+      "min": 0.0,
+      "max": 1.0,
+      "is_quantized": false,
+      "value_items": [],
+      "toggle": false,
+      "toggle_on_at": null,
+      "texts_min_max": [
+        "0.0 %",
+        "95 %"
+      ],
+      "texts_sampled": [
+        "0.0 %",
+        "24 %",
+        "48 %",
+        "71 %",
+        "95 %"
+      ]
+    },
+    {
+      "index": 13,
+      "name": "Freeze",
+      "min": 0.0,
+      "max": 1.0,
+      "is_quantized": true,
+      "value_items": [
+        "Off",
+        "On"
+      ],
+      "toggle": true,
+      "toggle_on_at": "max",
+      "texts_min_max": [
+        "Off",
+        "On"
+      ],
+      "texts_sampled": [
+        "Off",
+        "On",
+        "On",
+        "On",
+        "On"
+      ]
+    },
+    {
+      "index": 14,
+      "name": "Filter On",
+      "min": 0.0,
+      "max": 1.0,
+      "is_quantized": true,
+      "value_items": [
+        "Off",
+        "On"
+      ],
+      "toggle": true,
+      "toggle_on_at": "max",
+      "texts_min_max": [
+        "Off",
+        "On"
+      ],
+      "texts_sampled": [
+        "Off",
+        "On",
+        "On",
+        "On",
+        "On"
+      ]
+    },
+    {
+      "index": 15,
+      "name": "Filter Freq",
+      "min": 0.0,
+      "max": 1.0,
+      "is_quantized": false,
+      "value_items": [],
+      "toggle": false,
+      "toggle_on_at": null,
+      "texts_min_max": [
+        "50.0 Hz",
+        "18.0 kHz"
+      ],
+      "texts_sampled": [
+        "50.0 Hz",
+        "218 Hz",
+        "949 Hz",
+        "4.13 kHz",
+        "18.0 kHz"
+      ]
+    },
+    {
+      "index": 16,
+      "name": "Filter Width",
+      "min": 0.0,
+      "max": 1.0,
+      "is_quantized": false,
+      "value_items": [],
+      "toggle": false,
+      "toggle_on_at": null,
+      "texts_min_max": [
+        "0.50 ",
+        "9.00 "
+      ],
+      "texts_sampled": [
+        "0.50 ",
+        "2.62 ",
+        "4.75 ",
+        "6.88 ",
+        "9.00 "
+      ]
+    },
+    {
+      "index": 17,
+      "name": "Mod Freq",
+      "min": 0.0,
+      "max": 1.0,
+      "is_quantized": false,
+      "value_items": [],
+      "toggle": false,
+      "toggle_on_at": null,
+      "texts_min_max": [
+        "0.01 Hz",
+        "40.0 Hz"
+      ],
+      "texts_sampled": [
+        "0.01 Hz",
+        "0.08 Hz",
+        "0.63 Hz",
+        "5.03 Hz",
+        "40.0 Hz"
+      ]
+    },
+    {
+      "index": 18,
+      "name": "Dly < Mod",
+      "min": 0.0,
+      "max": 1.0,
+      "is_quantized": false,
+      "value_items": [],
+      "toggle": false,
+      "toggle_on_at": null,
+      "texts_min_max": [
+        "0.0 %",
+        "100 %"
+      ],
+      "texts_sampled": [
+        "0.0 %",
+        "25 %",
+        "50 %",
+        "75 %",
+        "100 %"
+      ]
+    },
+    {
+      "index": 19,
+      "name": "Filter < Mod",
+      "min": 0.0,
+      "max": 1.0,
+      "is_quantized": false,
+      "value_items": [],
+      "toggle": false,
+      "toggle_on_at": null,
+      "texts_min_max": [
+        "0.0 %",
+        "100 %"
+      ],
+      "texts_sampled": [
+        "0.0 %",
+        "25 %",
+        "50 %",
+        "75 %",
+        "100 %"
+      ]
+    },
+    {
+      "index": 20,
+      "name": "Dry/Wet",
+      "min": 0.0,
+      "max": 1.0,
+      "is_quantized": false,
+      "value_items": [],
+      "toggle": false,
+      "toggle_on_at": null,
+      "texts_min_max": [
+        "0.0 %",
+        "100 %"
+      ],
+      "texts_sampled": [
+        "0.0 %",
+        "25 %",
+        "50 %",
+        "75 %",
+        "100 %"
+      ]
+    }
+  ]
+}

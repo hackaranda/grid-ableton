@@ -1,0 +1,220 @@
+{
+  "class_display_name": "Analog Lab V",
+  "class_name": "PluginDevice",
+  "name": "Analog Lab V",
+  "parameters": [
+    {
+      "index": 0,
+      "name": "Device On",
+      "min": 0.0,
+      "max": 1.0,
+      "is_quantized": true,
+      "value_items": [
+        "Off",
+        "On"
+      ],
+      "toggle": true,
+      "toggle_on_at": "max",
+      "texts_min_max": [
+        "Off",
+        "On"
+      ],
+      "texts_sampled": [
+        "Off",
+        "On",
+        "On",
+        "On",
+        "On"
+      ]
+    },
+    {
+      "index": 1,
+      "name": "P1 Brightness",
+      "min": 0.0,
+      "max": 1.0,
+      "is_quantized": false,
+      "value_items": [],
+      "toggle": false,
+      "toggle_on_at": null,
+      "texts_min_max": [
+        "0.000",
+        "1.00"
+      ],
+      "texts_sampled": [
+        "0.000",
+        "0.250",
+        "0.500",
+        "0.750",
+        "1.00"
+      ]
+    },
+    {
+      "index": 2,
+      "name": "P1 Timbre",
+      "min": 0.0,
+      "max": 1.0,
+      "is_quantized": false,
+      "value_items": [],
+      "toggle": false,
+      "toggle_on_at": null,
+      "texts_min_max": [
+        "0.000",
+        "1.00"
+      ],
+      "texts_sampled": [
+        "0.000",
+        "0.250",
+        "0.500",
+        "0.750",
+        "1.00"
+      ]
+    },
+    {
+      "index": 3,
+      "name": "P1 Time",
+      "min": 0.0,
+      "max": 1.0,
+      "is_quantized": false,
+      "value_items": [],
+      "toggle": false,
+      "toggle_on_at": null,
+      "texts_min_max": [
+        "0.000",
+        "1.00"
+      ],
+      "texts_sampled": [
+        "0.000",
+        "0.250",
+        "0.500",
+        "0.750",
+        "1.00"
+      ]
+    },
+    {
+      "index": 4,
+      "name": "P1 Movement",
+      "min": 0.0,
+      "max": 1.0,
+      "is_quantized": false,
+      "value_items": [],
+      "toggle": false,
+      "toggle_on_at": null,
+      "texts_min_max": [
+        "0.000",
+        "1.00"
+      ],
+      "texts_sampled": [
+        "0.000",
+        "0.250",
+        "0.500",
+        "0.750",
+        "1.00"
+      ]
+    },
+    {
+      "index": 5,
+      "name": "FXA Dry/Wet",
+      "min": 0.0,
+      "max": 1.0,
+      "is_quantized": false,
+      "value_items": [],
+      "toggle": false,
+      "toggle_on_at": null,
+      "texts_min_max": [
+        "0.000 %",
+        "100 %"
+      ],
+      "texts_sampled": [
+        "0.000 %",
+        "25.0 %",
+        "50.0 %",
+        "75.0 %",
+        "100 %"
+      ]
+    },
+    {
+      "index": 6,
+      "name": "FXB Dry/Wet",
+      "min": 0.0,
+      "max": 1.0,
+      "is_quantized": false,
+      "value_items": [],
+      "toggle": false,
+      "toggle_on_at": null,
+      "texts_min_max": [
+        "0.000 %",
+        "100 %"
+      ],
+      "texts_sampled": [
+        "0.000 %",
+        "25.0 %",
+        "50.0 %",
+        "75.0 %",
+        "100 %"
+      ]
+    },
+    {
+      "index": 7,
+      "name": "Delay Volume",
+      "min": 0.0,
+      "max": 1.0,
+      "is_quantized": false,
+      "value_items": [],
+      "toggle": false,
+      "toggle_on_at": null,
+      "texts_min_max": [
+        "-70.0 dB",
+        "12.0 dB"
+      ],
+      "texts_sampled": [
+        "-70.0 dB",
+        "-32.1 dB",
+        "-16.4 dB",
+        "-4.39 dB",
+        "12.0 dB"
+      ]
+    },
+    {
+      "index": 8,
+      "name": "Reverb Volume",
+      "min": 0.0,
+      "max": 1.0,
+      "is_quantized": false,
+      "value_items": [],
+      "toggle": false,
+      "toggle_on_at": null,
+      "texts_min_max": [
+        "-70.0 dB",
+        "12.0 dB"
+      ],
+      "texts_sampled": [
+        "-70.0 dB",
+        "-32.1 dB",
+        "-16.4 dB",
+        "-4.39 dB",
+        "12.0 dB"
+      ]
+    },
+    {
+      "index": 9,
+      "name": "Master",
+      "min": 0.0,
+      "max": 1.0,
+      "is_quantized": false,
+      "value_items": [],
+      "toggle": false,
+      "toggle_on_at": null,
+      "texts_min_max": [
+        "-70.0 dB",
+        "12.0 dB"
+      ],
+      "texts_sampled": [
+        "-70.0 dB",
+        "-32.1 dB",
+        "-16.4 dB",
+        "-4.39 dB",
+        "12.0 dB"
+      ]
+    }
+  ]
+}

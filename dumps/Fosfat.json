@@ -1,0 +1,430 @@
+{
+  "class_display_name": "Fosfat",
+  "class_name": "PluginDevice",
+  "name": "Fosfat",
+  "parameters": [
+    {
+      "index": 0,
+      "name": "Device On",
+      "min": 0.0,
+      "max": 1.0,
+      "is_quantized": true,
+      "value_items": [
+        "Off",
+        "On"
+      ],
+      "toggle": true,
+      "toggle_on_at": "max",
+      "texts_min_max": [
+        "Off",
+        "On"
+      ],
+      "texts_sampled": [
+        "Off",
+        "On",
+        "On",
+        "On",
+        "On"
+      ]
+    },
+    {
+      "index": 1,
+      "name": "Trig Frequency",
+      "min": 0.0,
+      "max": 1.0,
+      "is_quantized": false,
+      "value_items": [],
+      "toggle": false,
+      "toggle_on_at": null,
+      "texts_min_max": [
+        "30.0000000",
+        "10000.0000000"
+      ],
+      "texts_sampled": [
+        "30.0000000",
+        "653.1250000",
+        "2522.5000000",
+        "5638.1250000",
+        "10000.0000000"
+      ]
+    },
+    {
+      "index": 2,
+      "name": "Trig Width",
+      "min": 0.0,
+      "max": 1.0,
+      "is_quantized": false,
+      "value_items": [],
+      "toggle": false,
+      "toggle_on_at": null,
+      "texts_min_max": [
+        "100.0000000",
+        "12000.0000000"
+      ],
+      "texts_sampled": [
+        "100.0000000",
+        "3075.0000000",
+        "6050.0000000",
+        "9025.0000000",
+        "12000.0000000"
+      ]
+    },
+    {
+      "index": 3,
+      "name": "Trig Floor",
+      "min": 0.0,
+      "max": 1.0,
+      "is_quantized": false,
+      "value_items": [],
+      "toggle": false,
+      "toggle_on_at": null,
+      "texts_min_max": [
+        "0.0000000",
+        "1.0000000"
+      ],
+      "texts_sampled": [
+        "0.0000000",
+        "0.2500000",
+        "0.5000000",
+        "0.7500000",
+        "1.0000000"
+      ]
+    },
+    {
+      "index": 4,
+      "name": "Trig Level",
+      "min": 0.0,
+      "max": 1.0,
+      "is_quantized": false,
+      "value_items": [],
+      "toggle": false,
+      "toggle_on_at": null,
+      "texts_min_max": [
+        "-12.0000000",
+        "12.0000000"
+      ],
+      "texts_sampled": [
+        "-12.0000000",
+        "-6.0000000",
+        "0.0000000",
+        "6.0000000",
+        "12.0000000"
+      ]
+    },
+    {
+      "index": 5,
+      "name": "Trig Solo",
+      "min": 0.0,
+      "max": 1.0,
+      "is_quantized": false,
+      "value_items": [],
+      "toggle": true,
+      "toggle_on_at": "max",
+      "texts_min_max": [
+        "Off",
+        "On"
+      ],
+      "texts_sampled": [
+        "Off",
+        "Off",
+        "On",
+        "On",
+        "On"
+      ]
+    },
+    {
+      "index": 6,
+      "name": "Oscillator Attack Time",
+      "min": 0.0,
+      "max": 1.0,
+      "is_quantized": false,
+      "value_items": [],
+      "toggle": false,
+      "toggle_on_at": null,
+      "texts_min_max": [
+        "1.0000000",
+        "200.0000000"
+      ],
+      "texts_sampled": [
+        "1.0000000",
+        "50.7500000",
+        "100.5000000",
+        "150.2500000",
+        "200.0000000"
+      ]
+    },
+    {
+      "index": 7,
+      "name": "Oscillator Release Time",
+      "min": 0.0,
+      "max": 1.0,
+      "is_quantized": false,
+      "value_items": [],
+      "toggle": false,
+      "toggle_on_at": null,
+      "texts_min_max": [
+        "1.0000000",
+        "1000.0000000"
+      ],
+      "texts_sampled": [
+        "1.0000000",
+        "63.4375000",
+        "250.7500000",
+        "562.9375000",
+        "1000.0000000"
+      ]
+    },
+    {
+      "index": 8,
+      "name": "Oscillator Frequency",
+      "min": 0.0,
+      "max": 1.0,
+      "is_quantized": false,
+      "value_items": [],
+      "toggle": false,
+      "toggle_on_at": null,
+      "texts_min_max": [
+        "25.0000000",
+        "350.0000000"
+      ],
+      "texts_sampled": [
+        "25.0000000",
+        "45.3125000",
+        "106.2500000",
+        "207.8125000",
+        "350.0000000"
+      ]
+    },
+    {
+      "index": 9,
+      "name": "Oscillator Pitch Drop",
+      "min": 0.0,
+      "max": 1.0,
+      "is_quantized": false,
+      "value_items": [],
+      "toggle": false,
+      "toggle_on_at": null,
+      "texts_min_max": [
+        "0.0000000",
+        "1.0000000"
+      ],
+      "texts_sampled": [
+        "0.0000000",
+        "0.2500000",
+        "0.5000000",
+        "0.7500000",
+        "1.0000000"
+      ]
+    },
+    {
+      "index": 10,
+      "name": "Oscillator Low Cut Frequency",
+      "min": 0.0,
+      "max": 1.0,
+      "is_quantized": false,
+      "value_items": [],
+      "toggle": false,
+      "toggle_on_at": null,
+      "texts_min_max": [
+        "20.0000000",
+        "400.0000000"
+      ],
+      "texts_sampled": [
+        "20.0000000",
+        "43.7500000",
+        "115.0000000",
+        "233.7500000",
+        "400.0000000"
+      ]
+    },
+    {
+      "index": 11,
+      "name": "Oscillator Gain",
+      "min": 0.0,
+      "max": 1.0,
+      "is_quantized": false,
+      "value_items": [],
+      "toggle": false,
+      "toggle_on_at": null,
+      "texts_min_max": [
+        "-80.0000000",
+        "6.0000000"
+      ],
+      "texts_sampled": [
+        "-80.0000000",
+        "-25.8233948",
+        "-11.7417526",
+        "-1.8638153",
+        "6.0000000"
+      ]
+    },
+    {
+      "index": 12,
+      "name": "Noise Attack Time",
+      "min": 0.0,
+      "max": 1.0,
+      "is_quantized": false,
+      "value_items": [],
+      "toggle": false,
+      "toggle_on_at": null,
+      "texts_min_max": [
+        "1.0000000",
+        "100.0000000"
+      ],
+      "texts_sampled": [
+        "1.0000000",
+        "25.7500000",
+        "50.5000000",
+        "75.2500000",
+        "100.0000000"
+      ]
+    },
+    {
+      "index": 13,
+      "name": "Noise Release Time",
+      "min": 0.0,
+      "max": 1.0,
+      "is_quantized": false,
+      "value_items": [],
+      "toggle": false,
+      "toggle_on_at": null,
+      "texts_min_max": [
+        "1.0000000",
+        "200.0000000"
+      ],
+      "texts_sampled": [
+        "1.0000000",
+        "50.7500000",
+        "100.5000000",
+        "150.2500000",
+        "200.0000000"
+      ]
+    },
+    {
+      "index": 14,
+      "name": "Noise Low Cut Frequency",
+      "min": 0.0,
+      "max": 1.0,
+      "is_quantized": false,
+      "value_items": [],
+      "toggle": false,
+      "toggle_on_at": null,
+      "texts_min_max": [
+        "20.0000000",
+        "20000.0000000"
+      ],
+      "texts_sampled": [
+        "20.0000000",
+        "1268.7500000",
+        "5015.0000000",
+        "11258.7500000",
+        "20000.0000000"
+      ]
+    },
+    {
+      "index": 15,
+      "name": "Noise High Cut Frequency",
+      "min": 0.0,
+      "max": 1.0,
+      "is_quantized": false,
+      "value_items": [],
+      "toggle": false,
+      "toggle_on_at": null,
+      "texts_min_max": [
+        "20.0000000",
+        "20000.0000000"
+      ],
+      "texts_sampled": [
+        "20.0000000",
+        "1268.7500000",
+        "5015.0000000",
+        "11258.7500000",
+        "20000.0000000"
+      ]
+    },
+    {
+      "index": 16,
+      "name": "Noise Stereo Width",
+      "min": 0.0,
+      "max": 1.0,
+      "is_quantized": false,
+      "value_items": [],
+      "toggle": false,
+      "toggle_on_at": null,
+      "texts_min_max": [
+        "0.0000000",
+        "1.0000000"
+      ],
+      "texts_sampled": [
+        "0.0000000",
+        "0.2500000",
+        "0.5000000",
+        "0.7500000",
+        "1.0000000"
+      ]
+    },
+    {
+      "index": 17,
+      "name": "Noise Gain",
+      "min": 0.0,
+      "max": 1.0,
+      "is_quantized": false,
+      "value_items": [],
+      "toggle": false,
+      "toggle_on_at": null,
+      "texts_min_max": [
+        "-80.0000000",
+        "6.0000000"
+      ],
+      "texts_sampled": [
+        "-80.0000000",
+        "-25.8233948",
+        "-11.7417526",
+        "-1.8638153",
+        "6.0000000"
+      ]
+    },
+    {
+      "index": 18,
+      "name": "Output Gain",
+      "min": 0.0,
+      "max": 1.0,
+      "is_quantized": false,
+      "value_items": [],
+      "toggle": false,
+      "toggle_on_at": null,
+      "texts_min_max": [
+        "-12.0000000",
+        "12.0000000"
+      ],
+      "texts_sampled": [
+        "-12.0000000",
+        "-6.0000000",
+        "0.0000000",
+        "6.0000000",
+        "12.0000000"
+      ]
+    },
+    {
+      "index": 19,
+      "name": "Input Mix",
+      "min": 0.0,
+      "max": 1.0,
+      "is_quantized": false,
+      "value_items": [],
+      "toggle": false,
+      "toggle_on_at": null,
+      "texts_min_max": [
+        "0.0000000",
+        "1.0000000"
+      ],
+      "texts_sampled": [
+        "0.0000000",
+        "0.2500000",
+        "0.5000000",
+        "0.7500000",
+        "1.0000000"
+      ]
+    }
+  ]
+}

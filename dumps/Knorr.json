@@ -1,0 +1,136 @@
+{
+  "class_display_name": "Knorr",
+  "class_name": "PluginDevice",
+  "name": "Knorr",
+  "parameters": [
+    {
+      "index": 0,
+      "name": "Device On",
+      "min": 0.0,
+      "max": 1.0,
+      "is_quantized": true,
+      "value_items": [
+        "Off",
+        "On"
+      ],
+      "toggle": true,
+      "toggle_on_at": "max",
+      "texts_min_max": [
+        "Off",
+        "On"
+      ],
+      "texts_sampled": [
+        "Off",
+        "On",
+        "On",
+        "On",
+        "On"
+      ]
+    },
+    {
+      "index": 1,
+      "name": "Level",
+      "min": 0.0,
+      "max": 1.0,
+      "is_quantized": false,
+      "value_items": [],
+      "toggle": false,
+      "toggle_on_at": null,
+      "texts_min_max": [
+        "0.0000000",
+        "1.0000000"
+      ],
+      "texts_sampled": [
+        "0.0000000",
+        "0.2500000",
+        "0.5000000",
+        "0.7500000",
+        "1.0000000"
+      ]
+    },
+    {
+      "index": 2,
+      "name": "Bite",
+      "min": 0.0,
+      "max": 1.0,
+      "is_quantized": false,
+      "value_items": [],
+      "toggle": false,
+      "toggle_on_at": null,
+      "texts_min_max": [
+        "0.0000000",
+        "1.0000000"
+      ],
+      "texts_sampled": [
+        "0.0000000",
+        "0.2500000",
+        "0.5000000",
+        "0.7500000",
+        "1.0000000"
+      ]
+    },
+    {
+      "index": 3,
+      "name": "Range",
+      "min": 0.0,
+      "max": 1.0,
+      "is_quantized": false,
+      "value_items": [],
+      "toggle": false,
+      "toggle_on_at": null,
+      "texts_min_max": [
+        "0.0000000",
+        "1.0000000"
+      ],
+      "texts_sampled": [
+        "0.0000000",
+        "0.2500000",
+        "0.5000000",
+        "0.7500000",
+        "1.0000000"
+      ]
+    },
+    {
+      "index": 4,
+      "name": "Output Gain",
+      "min": 0.0,
+      "max": 1.0,
+      "is_quantized": false,
+      "value_items": [],
+      "toggle": false,
+      "toggle_on_at": null,
+      "texts_min_max": [
+        "0.0000000",
+        "1.0000000"
+      ],
+      "texts_sampled": [
+        "0.0000000",
+        "0.2500000",
+        "0.5000000",
+        "0.7500000",
+        "1.0000000"
+      ]
+    },
+    {
+      "index": 5,
+      "name": "Bypass",
+      "min": 0.0,
+      "max": 1.0,
+      "is_quantized": false,
+      "value_items": [],
+      "toggle": false,
+      "toggle_on_at": null,
+      "texts_min_max": [
+        "0.0000000",
+        "1.0000000"
+      ],
+      "texts_sampled": [
+        "0.0000000",
+        "0.2500000",
+        "0.5000000",
+        "0.7500000",
+        "1.0000000"
+      ]
+    }
+  ]
+}

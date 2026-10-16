@@ -1,0 +1,163 @@
+{
+  "class_display_name": "MiniFreak V",
+  "class_name": "PluginDevice",
+  "name": "MiniFreak V",
+  "parameters": [
+    {
+      "index": 0,
+      "name": "Device On",
+      "min": 0.0,
+      "max": 1.0,
+      "is_quantized": true,
+      "value_items": [
+        "Off",
+        "On"
+      ],
+      "toggle": true
+    },
+    {
+      "index": 1,
+      "name": "Osc1 Wave",
+      "min": 0.0,
+      "max": 1.0,
+      "is_quantized": false,
+      "value_items": [],
+      "toggle": false
+    },
+    {
+      "index": 2,
+      "name": "Osc2 Wave",
+      "min": 0.0,
+      "max": 1.0,
+      "is_quantized": false,
+      "value_items": [],
+      "toggle": false
+    },
+    {
+      "index": 3,
+      "name": "Cutoff",
+      "min": 0.0,
+      "max": 1.0,
+      "is_quantized": false,
+      "value_items": [],
+      "toggle": false
+    },
+    {
+      "index": 4,
+      "name": "Time 1",
+      "min": 0.0,
+      "max": 1.0,
+      "is_quantized": false,
+      "value_items": [],
+      "toggle": false
+    },
+    {
+      "index": 5,
+      "name": "Osc1 Timbre",
+      "min": 0.0,
+      "max": 1.0,
+      "is_quantized": false,
+      "value_items": [],
+      "toggle": false
+    },
+    {
+      "index": 6,
+      "name": "Osc2 Timbre",
+      "min": 0.0,
+      "max": 1.0,
+      "is_quantized": false,
+      "value_items": [],
+      "toggle": false
+    },
+    {
+      "index": 7,
+      "name": "Reso",
+      "min": 0.0,
+      "max": 1.0,
+      "is_quantized": false,
+      "value_items": [],
+      "toggle": false
+    },
+    {
+      "index": 8,
+      "name": "Intensity 1",
+      "min": 0.0,
+      "max": 1.0,
+      "is_quantized": false,
+      "value_items": [],
+      "toggle": false
+    },
+    {
+      "index": 9,
+      "name": "Osc1 Shape",
+      "min": 0.0,
+      "max": 1.0,
+      "is_quantized": false,
+      "value_items": [],
+      "toggle": false
+    },
+    {
+      "index": 10,
+      "name": "Osc2 Shape",
+      "min": 0.0,
+      "max": 1.0,
+      "is_quantized": false,
+      "value_items": [],
+      "toggle": false
+    },
+    {
+      "index": 11,
+      "name": "Env Amt",
+      "min": 0.0,
+      "max": 1.0,
+      "is_quantized": false,
+      "value_items": [],
+      "toggle": false
+    },
+    {
+      "index": 12,
+      "name": "Amount 1",
+      "min": 0.0,
+      "max": 1.0,
+      "is_quantized": false,
+      "value_items": [],
+      "toggle": false
+    },
+    {
+      "index": 13,
+      "name": "Osc1 Volume",
+      "min": 0.0,
+      "max": 1.0,
+      "is_quantized": false,
+      "value_items": [],
+      "toggle": false
+    },
+    {
+      "index": 14,
+      "name": "Osc2 Volume",
+      "min": 0.0,
+      "max": 1.0,
+      "is_quantized": false,
+      "value_items": [],
+      "toggle": false
+    },
+    {
+      "index": 15,
+      "name": "Osc1 Type",
+      "min": 0.0,
+      "max": 1.0,
+      "is_quantized": false,
+      "value_items": [],
+      "toggle": false
+    },
+    {
+      "index": 16,
+      "name": "Osc2 Type",
+      "min": 0.0,
+      "max": 1.0,
+      "is_quantized": false,
+      "value_items": [],
+      "toggle": false
+    }
+  ]
+}

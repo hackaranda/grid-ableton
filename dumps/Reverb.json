@@ -1,0 +1,742 @@
+{
+  "class_display_name": "Reverb",
+  "class_name": "Reverb",
+  "name": "Reverb",
+  "parameters": [
+    {
+      "index": 0,
+      "name": "Device On",
+      "min": 0.0,
+      "max": 1.0,
+      "is_quantized": true,
+      "value_items": [
+        "Off",
+        "On"
+      ],
+      "toggle": true,
+      "toggle_on_at": "max",
+      "texts_min_max": [
+        "Off",
+        "On"
+      ],
+      "texts_sampled": [
+        "Off",
+        "On",
+        "On",
+        "On",
+        "On"
+      ]
+    },
+    {
+      "index": 1,
+      "name": "Predelay",
+      "min": 0.0,
+      "max": 1.0,
+      "is_quantized": false,
+      "value_items": [],
+      "toggle": false,
+      "toggle_on_at": null,
+      "texts_min_max": [
+        "0.50 ms",
+        "250 ms"
+      ],
+      "texts_sampled": [
+        "0.50 ms",
+        "2.36 ms",
+        "11.2 ms",
+        "52.9 ms",
+        "250 ms"
+      ]
+    },
+    {
+      "index": 2,
+      "name": "In LowCut On",
+      "min": 0.0,
+      "max": 1.0,
+      "is_quantized": true,
+      "value_items": [
+        "Off",
+        "On"
+      ],
+      "toggle": true,
+      "toggle_on_at": "max",
+      "texts_min_max": [
+        "Off",
+        "On"
+      ],
+      "texts_sampled": [
+        "Off",
+        "On",
+        "On",
+        "On",
+        "On"
+      ]
+    },
+    {
+      "index": 3,
+      "name": "In HighCut On",
+      "min": 0.0,
+      "max": 1.0,
+      "is_quantized": true,
+      "value_items": [
+        "Off",
+        "On"
+      ],
+      "toggle": true,
+      "toggle_on_at": "max",
+      "texts_min_max": [
+        "Off",
+        "On"
+      ],
+      "texts_sampled": [
+        "Off",
+        "On",
+        "On",
+        "On",
+        "On"
+      ]
+    },
+    {
+      "index": 4,
+      "name": "In Filter Freq",
+      "min": 0.0,
+      "max": 1.0,
+      "is_quantized": false,
+      "value_items": [],
+      "toggle": false,
+      "toggle_on_at": null,
+      "texts_min_max": [
+        "50.0 Hz",
+        "18.0 kHz"
+      ],
+      "texts_sampled": [
+        "50.0 Hz",
+        "218 Hz",
+        "949 Hz",
+        "4.13 kHz",
+        "18.0 kHz"
+      ]
+    },
+    {
+      "index": 5,
+      "name": "In Filter Width",
+      "min": 0.0,
+      "max": 1.0,
+      "is_quantized": false,
+      "value_items": [],
+      "toggle": false,
+      "toggle_on_at": null,
+      "texts_min_max": [
+        "0.50 ",
+        "9.00 "
+      ],
+      "texts_sampled": [
+        "0.50 ",
+        "2.62 ",
+        "4.75 ",
+        "6.88 ",
+        "9.00 "
+      ]
+    },
+    {
+      "index": 6,
+      "name": "ER Spin On",
+      "min": 0.0,
+      "max": 1.0,
+      "is_quantized": true,
+      "value_items": [
+        "Off",
+        "On"
+      ],
+      "toggle": true,
+      "toggle_on_at": "max",
+      "texts_min_max": [
+        "Off",
+        "On"
+      ],
+      "texts_sampled": [
+        "Off",
+        "On",
+        "On",
+        "On",
+        "On"
+      ]
+    },
+    {
+      "index": 7,
+      "name": "ER Spin Rate",
+      "min": 0.0,
+      "max": 1.0,
+      "is_quantized": false,
+      "value_items": [],
+      "toggle": false,
+      "toggle_on_at": null,
+      "texts_min_max": [
+        "0.07 Hz",
+        "1.30 Hz"
+      ],
+      "texts_sampled": [
+        "0.07 Hz",
+        "0.15 Hz",
+        "0.31 Hz",
+        "0.63 Hz",
+        "1.30 Hz"
+      ]
+    },
+    {
+      "index": 8,
+      "name": "ER Spin Amount",
+      "min": 0.0,
+      "max": 1.0,
+      "is_quantized": false,
+      "value_items": [],
+      "toggle": false,
+      "toggle_on_at": null,
+      "texts_min_max": [
+        "2.00 ",
+        "55.00 "
+      ],
+      "texts_sampled": [
+        "2.00 ",
+        "4.58 ",
+        "10.49 ",
+        "24.02 ",
+        "55.00 "
+      ]
+    },
+    {
+      "index": 9,
+      "name": "ER Shape",
+      "min": 0.0,
+      "max": 1.0,
+      "is_quantized": false,
+      "value_items": [],
+      "toggle": false,
+      "toggle_on_at": null,
+      "texts_min_max": [
+        "0.00 ",
+        "1.00 "
+      ],
+      "texts_sampled": [
+        "0.00 ",
+        "0.25 ",
+        "0.50 ",
+        "0.75 ",
+        "1.00 "
+      ]
+    },
+    {
+      "index": 10,
+      "name": "HiFilter On",
+      "min": 0.0,
+      "max": 1.0,
+      "is_quantized": true,
+      "value_items": [
+        "Off",
+        "On"
+      ],
+      "toggle": true,
+      "toggle_on_at": "max",
+      "texts_min_max": [
+        "Off",
+        "On"
+      ],
+      "texts_sampled": [
+        "Off",
+        "On",
+        "On",
+        "On",
+        "On"
+      ]
+    },
+    {
+      "index": 11,
+      "name": "HiFilter Type",
+      "min": 0.0,
+      "max": 1.0,
+      "is_quantized": true,
+      "value_items": [
+        "Shelf",
+        "Lowpass"
+      ],
+      "toggle": true,
+      "toggle_on_at": "max",
+      "texts_min_max": [
+        "Shelf",
+        "Lowpass"
+      ],
+      "texts_sampled": [
+        "Shelf",
+        "Shelf",
+        "Shelf",
+        "Shelf",
+        "Lowpass"
+      ]
+    },
+    {
+      "index": 12,
+      "name": "HiFilter Freq",
+      "min": 0.0,
+      "max": 1.0,
+      "is_quantized": false,
+      "value_items": [],
+      "toggle": false,
+      "toggle_on_at": null,
+      "texts_min_max": [
+        "20.0 Hz",
+        "16.0 kHz"
+      ],
+      "texts_sampled": [
+        "20.0 Hz",
+        "106 Hz",
+        "566 Hz",
+        "3.01 kHz",
+        "16.0 kHz"
+      ]
+    },
+    {
+      "index": 13,
+      "name": "HiShelf Gain",
+      "min": 0.0,
+      "max": 1.0,
+      "is_quantized": false,
+      "value_items": [],
+      "toggle": false,
+      "toggle_on_at": null,
+      "texts_min_max": [
+        "0.20 ",
+        "1.00 "
+      ],
+      "texts_sampled": [
+        "0.20 ",
+        "0.40 ",
+        "0.60 ",
+        "0.80 ",
+        "1.00 "
+      ]
+    },
+    {
+      "index": 14,
+      "name": "LowShelf On",
+      "min": 0.0,
+      "max": 1.0,
+      "is_quantized": true,
+      "value_items": [
+        "Off",
+        "On"
+      ],
+      "toggle": true,
+      "toggle_on_at": "max",
+      "texts_min_max": [
+        "Off",
+        "On"
+      ],
+      "texts_sampled": [
+        "Off",
+        "On",
+        "On",
+        "On",
+        "On"
+      ]
+    },
+    {
+      "index": 15,
+      "name": "LowShelf Freq",
+      "min": 0.0,
+      "max": 1.0,
+      "is_quantized": false,
+      "value_items": [],
+      "toggle": false,
+      "toggle_on_at": null,
+      "texts_min_max": [
+        "20.0 Hz",
+        "15.0 kHz"
+      ],
+      "texts_sampled": [
+        "20.0 Hz",
+        "105 Hz",
+        "548 Hz",
+        "2.87 kHz",
+        "15.0 kHz"
+      ]
+    },
+    {
+      "index": 16,
+      "name": "LowShelf Gain",
+      "min": 0.0,
+      "max": 1.0,
+      "is_quantized": false,
+      "value_items": [],
+      "toggle": false,
+      "toggle_on_at": null,
+      "texts_min_max": [
+        "0.20 ",
+        "1.00 "
+      ],
+      "texts_sampled": [
+        "0.20 ",
+        "0.40 ",
+        "0.60 ",
+        "0.80 ",
+        "1.00 "
+      ]
+    },
+    {
+      "index": 17,
+      "name": "Chorus On",
+      "min": 0.0,
+      "max": 1.0,
+      "is_quantized": true,
+      "value_items": [
+        "Off",
+        "On"
+      ],
+      "toggle": true,
+      "toggle_on_at": "max",
+      "texts_min_max": [
+        "Off",
+        "On"
+      ],
+      "texts_sampled": [
+        "Off",
+        "On",
+        "On",
+        "On",
+        "On"
+      ]
+    },
+    {
+      "index": 18,
+      "name": "Chorus Rate",
+      "min": 0.0,
+      "max": 1.0,
+      "is_quantized": false,
+      "value_items": [],
+      "toggle": false,
+      "toggle_on_at": null,
+      "texts_min_max": [
+        "0.01 Hz",
+        "8.00 Hz"
+      ],
+      "texts_sampled": [
+        "0.01 Hz",
+        "0.05 Hz",
+        "0.28 Hz",
+        "1.50 Hz",
+        "8.00 Hz"
+      ]
+    },
+    {
+      "index": 19,
+      "name": "Chorus Amount",
+      "min": 0.0,
+      "max": 1.0,
+      "is_quantized": false,
+      "value_items": [],
+      "toggle": false,
+      "toggle_on_at": null,
+      "texts_min_max": [
+        "0.01 ",
+        "4.00 "
+      ],
+      "texts_sampled": [
+        "0.01 ",
+        "1.01 ",
+        "2.01 ",
+        "3.00 ",
+        "4.00 "
+      ]
+    },
+    {
+      "index": 20,
+      "name": "Decay Time",
+      "min": 0.0,
+      "max": 1.0,
+      "is_quantized": false,
+      "value_items": [],
+      "toggle": false,
+      "toggle_on_at": null,
+      "texts_min_max": [
+        "200 ms",
+        "60.0 s"
+      ],
+      "texts_sampled": [
+        "200 ms",
+        "832 ms",
+        "3.46 s",
+        "14.4 s",
+        "60.0 s"
+      ]
+    },
+    {
+      "index": 21,
+      "name": "Diffusion",
+      "min": 0.0,
+      "max": 1.0,
+      "is_quantized": false,
+      "value_items": [],
+      "toggle": false,
+      "toggle_on_at": null,
+      "texts_min_max": [
+        "0.1 %",
+        "96 %"
+      ],
+      "texts_sampled": [
+        "0.1 %",
+        "24 %",
+        "48 %",
+        "72 %",
+        "96 %"
+      ]
+    },
+    {
+      "index": 22,
+      "name": "Scale",
+      "min": 0.0,
+      "max": 1.0,
+      "is_quantized": false,
+      "value_items": [],
+      "toggle": false,
+      "toggle_on_at": null,
+      "texts_min_max": [
+        "5.0 %",
+        "100 %"
+      ],
+      "texts_sampled": [
+        "5.0 %",
+        "29 %",
+        "52 %",
+        "76 %",
+        "100 %"
+      ]
+    },
+    {
+      "index": 23,
+      "name": "Freeze On",
+      "min": 0.0,
+      "max": 1.0,
+      "is_quantized": true,
+      "value_items": [
+        "Off",
+        "On"
+      ],
+      "toggle": true,
+      "toggle_on_at": "max",
+      "texts_min_max": [
+        "Off",
+        "On"
+      ],
+      "texts_sampled": [
+        "Off",
+        "On",
+        "On",
+        "On",
+        "On"
+      ]
+    },
+    {
+      "index": 24,
+      "name": "Flat On",
+      "min": 0.0,
+      "max": 1.0,
+      "is_quantized": true,
+      "value_items": [
+        "Off",
+        "On"
+      ],
+      "toggle": true,
+      "toggle_on_at": "max",
+      "texts_min_max": [
+        "Off",
+        "On"
+      ],
+      "texts_sampled": [
+        "Off",
+        "On",
+        "On",
+        "On",
+        "On"
+      ]
+    },
+    {
+      "index": 25,
+      "name": "Cut On",
+      "min": 0.0,
+      "max": 1.0,
+      "is_quantized": true,
+      "value_items": [
+        "Off",
+        "On"
+      ],
+      "toggle": true,
+      "toggle_on_at": "max",
+      "texts_min_max": [
+        "Off",
+        "On"
+      ],
+      "texts_sampled": [
+        "Off",
+        "On",
+        "On",
+        "On",
+        "On"
+      ]
+    },
+    {
+      "index": 26,
+      "name": "Room Size",
+      "min": 0.0,
+      "max": 1.0,
+      "is_quantized": false,
+      "value_items": [],
+      "toggle": false,
+      "toggle_on_at": null,
+      "texts_min_max": [
+        "0.22 ",
+        "500.00 "
+      ],
+      "texts_sampled": [
+        "0.22 ",
+        "1.53 ",
+        "10.54 ",
+        "72.58 ",
+        "500.00 "
+      ]
+    },
+    {
+      "index": 27,
+      "name": "Size Smoothing",
+      "min": 0.0,
+      "max": 2.0,
+      "is_quantized": true,
+      "value_items": [
+        "None",
+        "Slow",
+        "Fast"
+      ],
+      "toggle": false,
+      "toggle_on_at": null,
+      "texts_min_max": [
+        "None",
+        "Fast"
+      ],
+      "texts_sampled": [
+        "None",
+        "None",
+        "Slow",
+        "Slow",
+        "Fast"
+      ]
+    },
+    {
+      "index": 28,
+      "name": "Stereo Image",
+      "min": 0.0,
+      "max": 1.0,
+      "is_quantized": false,
+      "value_items": [],
+      "toggle": false,
+      "toggle_on_at": null,
+      "texts_min_max": [
+        "0.00 ",
+        "120.00 "
+      ],
+      "texts_sampled": [
+        "0.00 ",
+        "30.00 ",
+        "60.00 ",
+        "90.00 ",
+        "120.00 "
+      ]
+    },
+    {
+      "index": 29,
+      "name": "Density",
+      "min": 0.0,
+      "max": 3.0,
+      "is_quantized": true,
+      "value_items": [
+        "Sparse",
+        "Low",
+        "Mid",
+        "High"
+      ],
+      "toggle": false,
+      "toggle_on_at": null,
+      "texts_min_max": [
+        "Sparse",
+        "High"
+      ],
+      "texts_sampled": [
+        "Sparse",
+        "Sparse",
+        "Low",
+        "Mid",
+        "High"
+      ]
+    },
+    {
+      "index": 30,
+      "name": "Reflect Level",
+      "min": 0.0,
+      "max": 1.0,
+      "is_quantized": false,
+      "value_items": [],
+      "toggle": false,
+      "toggle_on_at": null,
+      "texts_min_max": [
+        "-30 dB",
+        "6.0 dB"
+      ],
+      "texts_sampled": [
+        "-30 dB",
+        "-5.7 dB",
+        "0.1 dB",
+        "3.5 dB",
+        "6.0 dB"
+      ]
+    },
+    {
+      "index": 31,
+      "name": "Diffuse Level",
+      "min": 0.0,
+      "max": 1.0,
+      "is_quantized": false,
+      "value_items": [],
+      "toggle": false,
+      "toggle_on_at": null,
+      "texts_min_max": [
+        "-30 dB",
+        "6.0 dB"
+      ],
+      "texts_sampled": [
+        "-30 dB",
+        "-5.7 dB",
+        "0.1 dB",
+        "3.5 dB",
+        "6.0 dB"
+      ]
+    },
+    {
+      "index": 32,
+      "name": "Dry/Wet",
+      "min": 0.0,
+      "max": 1.0,
+      "is_quantized": false,
+      "value_items": [],
+      "toggle": false,
+      "toggle_on_at": null,
+      "texts_min_max": [
+        "0.0 %",
+        "100 %"
+      ],
+      "texts_sampled": [
+        "0.0 %",
+        "25 %",
+        "50 %",
+        "75 %",
+        "100 %"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,210 @@
+{
+  "class_display_name": "Borsta",
+  "class_name": "PluginDevice",
+  "name": "Borsta",
+  "parameters": [
+    {
+      "index": 0,
+      "name": "Device On",
+      "min": 0.0,
+      "max": 1.0,
+      "is_quantized": true,
+      "value_items": [
+        "Off",
+        "On"
+      ]
+    },
+    {
+      "index": 1,
+      "name": "Brush Gain",
+      "min": 0.0,
+      "max": 1.0,
+      "is_quantized": false,
+      "value_items": []
+    },
+    {
+      "index": 2,
+      "name": "Brush Curve",
+      "min": 0.0,
+      "max": 1.0,
+      "is_quantized": false,
+      "value_items": []
+    },
+    {
+      "index": 3,
+      "name": "Brush On Gain",
+      "min": 0.0,
+      "max": 1.0,
+      "is_quantized": false,
+      "value_items": []
+    },
+    {
+      "index": 4,
+      "name": "Brush On Curve",
+      "min": 0.0,
+      "max": 1.0,
+      "is_quantized": false,
+      "value_items": []
+    },
+    {
+      "index": 5,
+      "name": "Brush Off Gain",
+      "min": 0.0,
+      "max": 1.0,
+      "is_quantized": false,
+      "value_items": []
+    },
+    {
+      "index": 6,
+      "name": "Brush Off Curve",
+      "min": 0.0,
+      "max": 1.0,
+      "is_quantized": false,
+      "value_items": []
+    },
+    {
+      "index": 7,
+      "name": "One Shot 1 Gain",
+      "min": 0.0,
+      "max": 1.0,
+      "is_quantized": false,
+      "value_items": []
+    },
+    {
+      "index": 8,
+      "name": "One Shot 1 Curve",
+      "min": 0.0,
+      "max": 1.0,
+      "is_quantized": false,
+      "value_items": []
+    },
+    {
+      "index": 9,
+      "name": "One Shot 2 Gain",
+      "min": 0.0,
+      "max": 1.0,
+      "is_quantized": false,
+      "value_items": []
+    },
+    {
+      "index": 10,
+      "name": "One Shot 2 Curve",
+      "min": 0.0,
+      "max": 1.0,
+      "is_quantized": false,
+      "value_items": []
+    },
+    {
+      "index": 11,
+      "name": "One Shot 3 Gain",
+      "min": 0.0,
+      "max": 1.0,
+      "is_quantized": false,
+      "value_items": []
+    },
+    {
+      "index": 12,
+      "name": "One Shot 3 Curve",
+      "min": 0.0,
+      "max": 1.0,
+      "is_quantized": false,
+      "value_items": []
+    },
+    {
+      "index": 13,
+      "name": "One Shot 4 Gain",
+      "min": 0.0,
+      "max": 1.0,
+      "is_quantized": false,
+      "value_items": []
+    },
+    {
+      "index": 14,
+      "name": "One Shot 4 Curve",
+      "min": 0.0,
+      "max": 1.0,
+      "is_quantized": false,
+      "value_items": []
+    },
+    {
+      "index": 15,
+      "name": "Pitch",
+      "min": 0.0,
+      "max": 1.0,
+      "is_quantized": false,
+      "value_items": []
+    },
+    {
+      "index": 16,
+      "name": "Pan",
+      "min": 0.0,
+      "max": 1.0,
+      "is_quantized": false,
+      "value_items": []
+    },
+    {
+      "index": 17,
+      "name": "Main Volume",
+      "min": 0.0,
+      "max": 1.0,
+      "is_quantized": false,
+      "value_items": []
+    },
+    {
+      "index": 18,
+      "name": "Bass Gain",
+      "min": 0.0,
+      "max": 1.0,
+      "is_quantized": false,
+      "value_items": []
+    },
+    {
+      "index": 19,
+      "name": "Mids Gain",
+      "min": 0.0,
+      "max": 1.0,
+      "is_quantized": false,
+      "value_items": []
+    },
+    {
+      "index": 20,
+      "name": "Treble Gain",
+      "min": 0.0,
+      "max": 1.0,
+      "is_quantized": false,
+      "value_items": []
+    },
+    {
+      "index": 21,
+      "name": "Room Level",
+      "min": 0.0,
+      "max": 1.0,
+      "is_quantized": false,
+      "value_items": []
+    },
+    {
+      "index": 22,
+      "name": "Reverb Level",
+      "min": 0.0,
+      "max": 1.0,
+      "is_quantized": false,
+      "value_items": []
+    },
+    {
+      "index": 23,
+      "name": "Reverb Decay",
+      "min": 0.0,
+      "max": 1.0,
+      "is_quantized": false,
+      "value_items": []
+    },
+    {
+      "index": 24,
+      "name": "Harmonics",
+      "min": 0.0,
+      "max": 1.0,
+      "is_quantized": false,
+      "value_items": []
+    }
+  ]
+}
