@@ -5,6 +5,9 @@
    per event script.
 3. Every generated Lua script parses (needs `luac` from Lua 5.4 on the PATH; skipped with a
    warning when it is missing).
+4. The tests in tests/: the Remote Script with fake Live objects, the contract between the
+   Python and the Lua sides, and the VSN1 screenshots pixel for pixel (the last two need lua,
+   the screenshots also a C compiler; skipped without them).
 
 Usage: python3 tools/check.py
 """
@@ -17,6 +20,7 @@ import shutil
 import subprocess
 import sys
 import tempfile
+import unittest
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
@@ -24,6 +28,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 def compile_python():
     files = (glob.glob(os.path.join(ROOT, "remote_script", "*", "*.py"))
              + glob.glob(os.path.join(ROOT, "grid", "*.py"))
+             + glob.glob(os.path.join(ROOT, "tests", "*.py"))
              + glob.glob(os.path.join(ROOT, "tools", "**", "*.py"), recursive=True))
     for path in files:
         # cfile in a temporary folder: no __pycache__ left in the project.
@@ -67,13 +72,26 @@ def check_lua(profiles, tmp):
     print("ok   %d Lua event scripts parse" % count)
 
 
+def run_tests():
+    sys.stdout.flush()  # the runner writes to stderr: keep the lines above in order
+    suite = unittest.TestLoader().discover(os.path.join(ROOT, "tests"), top_level_dir=os.path.join(ROOT, "tests"))
+    result = unittest.TextTestRunner(verbosity=1).run(suite)
+    if not result.wasSuccessful():
+        raise SystemExit(1)
+    skipped = len(result.skipped)
+    print("ok   %d tests pass%s" % (result.testsRun - skipped,
+                                   " (%d skipped, see above)" % skipped if skipped else ""))
+
+
 def main():
+    sys.dont_write_bytecode = True  # no __pycache__ in the project
     compile_python()
     with tempfile.TemporaryDirectory() as tmp:
         for target in ("mac", "windows"):
             out = os.path.join(tmp, target)
             os.mkdir(out)
             check_lua(generate_profiles(out, target), tmp)
+    run_tests()
     print("All checks passed. Behaviour on real hardware still needs testing.")
 
 

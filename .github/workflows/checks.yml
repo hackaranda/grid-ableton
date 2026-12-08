@@ -1,0 +1,37 @@
+# Runs tools/check.py (compile, profiles, Lua syntax, tests) on every push and pull request.
+# Neither job has Live or the Grid: behaviour on real hardware still needs testing.
+name: checks
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  macos:
+    # Everything, screenshots included: the committed images were rendered on macOS, and the
+    # renderer's font anti-aliasing could differ by a pixel value on another compiler or CPU.
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"  # the Python Live 12 runs Remote Scripts on
+      - name: Install Lua
+        run: brew install lua
+      - name: Checks
+        run: python tools/check.py
+
+  windows:
+    # The Remote Script tests, and the profiles generated as a Windows user would (Ctrl+Alt+P
+    # for Plug-in Edit). Tests that need Lua or a C compiler are skipped if the runner has none.
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Checks
+        run: python tools/check.py

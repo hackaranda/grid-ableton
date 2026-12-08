@@ -93,7 +93,8 @@ Grid_Ableton not in the list, or the profiles not in Grid Editor? See [Troublesh
 | `grid/make_profiles.py` | Generator of the Grid Editor profiles: the Lua that runs on the modules (LEDs, keys, screen drawing) | `Grid Ableton EN16 / VSN1L / VSN1R.json` in Grid Editor's profiles folder |
 | `dumps/` | Parameter list of each plugin, saved by the Remote Script when you select it; used to write curated banks (`banks.py`) | brought back from Live's copy by `deploy.sh` |
 | `deploy.sh` | Installs everything (macOS) | — |
-| `tools/check.py` | Checks that run without Live or the hardware | — |
+| `tools/check.py` | Checks that run without Live or the hardware, tests included (also on GitHub for every push) | — |
+| `tests/` | Tests: the Remote Script with fake Live objects, the Python–Lua contract, the screenshots | — |
 | `tools/screenshots/` | Renders the VSN1 screenshots in `docs/images/` with the firmware's own drawing code | — |
 | `docs/TUTORIAL.md` | How to use it, with screenshots | — |
 | `docs/IDEAS.md` | Where the project could go next | — |

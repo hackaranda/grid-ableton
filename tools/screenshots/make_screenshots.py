@@ -18,7 +18,6 @@ fetches grid-fw into tools/screenshots/.cache/).
 Usage: python3 tools/screenshots/make_screenshots.py [output folder, default docs/images]
 """
 # SPDX-License-Identifier: GPL-3.0-or-later
-import json
 import math
 import os
 import runpy
@@ -27,7 +26,6 @@ import struct
 import subprocess
 import sys
 import tempfile
-import types
 import zlib
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -180,142 +178,10 @@ def render_vsn1(renderer, fields):
 
 # ---------------- the Remote Script with fake Live objects ----------------
 
-def load_remote_script():
-    """Imports GridAbleton with stand-ins for Live's modules (only names are needed)."""
-    live = types.ModuleType("Live")
-    live.MidiMap = types.SimpleNamespace(MapMode=types.SimpleNamespace(
-        relative_binary_offset=0, relative_two_compliment=1, absolute=2))
-    sys.modules["Live"] = live
-    framework = types.ModuleType("_Framework")
-    sys.modules["_Framework"] = framework
-    for module, names in (("ButtonElement", ["ButtonElement"]), ("ControlSurface", ["ControlSurface"]),
-                          ("EncoderElement", ["EncoderElement"]),
-                          ("InputControlElement", ["MIDI_CC_TYPE"])):
-        m = types.ModuleType("_Framework." + module)
-        for name in names:
-            setattr(m, name, type(name, (object,), {}) if name != "MIDI_CC_TYPE" else 0)
-        sys.modules["_Framework." + module] = m
-    sys.dont_write_bytecode = True  # no __pycache__ in the Remote Script folder
-    sys.path.insert(0, os.path.join(ROOT, "remote_script"))
-    import Grid_Ableton.GridAbleton as grid  # noqa: E402
-    return grid
-
-
-class Param(object):
-    def __init__(self, name, value=0.0, low=0.0, high=1.0, texts=None, items=None, text=None):
-        self.name, self.min, self.max = name, low, high
-        self.value = value
-        self.texts = texts          # the plugin's text at 0, 25, 50, 75 and 100%
-        self.items = items or []    # quantized parameters
-        self.text = text            # text at the current value, when given
-        self.is_quantized = bool(items)
-        self.value_items = self.items
-        self.default_value = low
-        self.is_enabled = True
-
-    def str_for_value(self, value):
-        if self.text is not None and value == self.value:
-            return self.text
-        span = (self.max - self.min) or 1.0
-        f = (value - self.min) / span
-        if self.texts:
-            return self.texts[int(round(f * 4))]
-        if self.items:
-            return self.items[int(round(value - self.min))]
-        return "%d" % round(100 * f)
-
-
-def dump_params(name):
-    """The parameters of a dumped device (dumps/<name>.json) as fake parameters at minimum."""
-    with open(os.path.join(ROOT, "dumps", name + ".json")) as f:
-        data = json.load(f)
-    params = []
-    for p in data["parameters"]:
-        params.append(Param(p["name"], p["min"], p["min"], p["max"], texts=p.get("texts_sampled"),
-                            items=p.get("value_items") or None))
-    return data, params
-
-
-def set_values(params, values):
-    """values: {name: fraction 0-1, or (fraction, text)}."""
-    by_name = dict((p.name, p) for p in params)
-    for name, value in values.items():
-        text = None
-        if isinstance(value, tuple):
-            value, text = value
-        p = by_name[name]
-        p.value = p.min + value * (p.max - p.min)
-        if p.is_quantized:
-            p.value = round(p.value)
-        p.text = text
-
-
-class Device(object):
-    def __init__(self, name, params, class_name="PluginDevice", on=True):
-        self.name = self.class_display_name = name
-        self.class_name = class_name
-        on_param = Param("Device On", 1.0 if on else 0.0, items=["Off", "On"])
-        self.parameters = [on_param] + [p for p in params if p.name != "Device On"]
-        self.view = types.SimpleNamespace(is_collapsed=False)
-
-
-class Track(object):
-    def __init__(self, name, color, devices=(), volume=(0.85, "0.0 dB"), pan=0.0, sends=(0.0, 0.0),
-                 mute=False, solo=False, arm=False, can_be_armed=True):
-        self.name, self.color = name, color
-        self.devices = list(devices)
-        self.mute, self.solo, self.arm, self.can_be_armed = mute, solo, arm, can_be_armed
-        vol = Param("Track Volume", volume[0], text=volume[1])
-        pan_param = Param("Track Panning", pan, -1.0, 1.0, text="C")
-        send_params = [Param("Send %s" % chr(65 + i), v, text="%.1f dB" % (-40 + 40 * v))
-                       for i, v in enumerate(sends)]
-        self.mixer_device = types.SimpleNamespace(volume=vol, panning=pan_param, sends=send_params)
-        self.view = types.SimpleNamespace(selected_device=self.devices[0] if self.devices else None)
-
-
-class Master(Track):
-    """Live's master track has no mute, solo or arm."""
-
-    def __init__(self):
-        Track.__init__(self, "Main", 0x8C8C8C, sends=(), can_be_armed=False)
-
-    def __getattribute__(self, name):
-        if name in ("mute", "solo", "arm"):
-            raise AttributeError(name)
-        return object.__getattribute__(self, name)
-
-
-def make_state(grid, tracks, returns, selected, nav, device=None, touched=None, playing=False,
-               recording=False, loop=False, bank=0):
-    """A GridAbleton object in this state, without Live: what _screen_fields needs."""
-    master = Master()
-    song = types.SimpleNamespace(
-        view=types.SimpleNamespace(selected_track=selected), is_playing=playing,
-        record_mode=recording, loop=loop, visible_tracks=tracks, return_tracks=returns,
-        master_track=master, cue_points=[])
-    s = grid.GridAbleton.__new__(grid.GridAbleton)
-    s.song = lambda: song
-    s._track = selected
-    s._device = device if device is not None else selected.view.selected_device
-    s._nav = grid.NAV_PLUGINS if nav == "plugins" else grid.NAV_TRACKS
-    s._mode = grid.MODE_DEVICE if nav == "plugins" else grid.MODE_TRACK
-    s._toggles, s._strip_colors, s._tick = {}, None, 1
-    s._last_values = [None] * grid.NUM_ENCODERS
-    navigable = list(tracks) + list(returns) + [master]
-    index = grid.index_of(navigable, selected)
-    s._mixer_tracks = grid.mixer_window(navigable, index)
-    if s._mode == grid.MODE_TRACK:
-        s._banks = grid.build_mixer_banks(navigable, index, list(returns))
-        s._mixer_bank, s._bank = bank, 0
-    else:
-        s._banks = grid.build_banks(s._device)
-        s._bank, s._mixer_bank = bank, 0
-    s._touched, s._touched_slot = "", None
-    if touched is not None:  # slot index in the bank: what turning that encoder would show
-        s._touched_slot = touched
-        label = s._slot_label(touched)
-        s._touched = getattr(label, "long", label)
-    return s, navigable
+# Shared with the tests: tests/fakes.py.
+sys.path.insert(0, os.path.join(ROOT, "tests"))
+from fakes import (Device, Param, Track, dump_params, load_remote_script,  # noqa: E402
+                   make_state, set_values)
 
 
 def en16_leds(grid, state):
@@ -386,8 +252,9 @@ def en16_picture(leds):
 
 # ---------------- images ----------------
 
-def write_png(path, rows, scale=1):
-    """rows of (r, g, b) or (r, g, b, a); saved with nearest neighbour scaling."""
+def png_pixels(rows, scale=1):
+    """(width, height, has alpha, raw scanlines) of rows of (r, g, b) or (r, g, b, a), scaled
+    nearest neighbour. Every scanline starts with filter type 0 (none)."""
     alpha = len(rows[0][0]) == 4
     raw = bytearray()
     for row in rows:
@@ -396,16 +263,41 @@ def write_png(path, rows, scale=1):
             line += bytes(px) * scale
         for _ in range(scale):
             raw += b"\x00" + line
-    height, width = len(rows) * scale, len(rows[0]) * scale
+    return len(rows[0]) * scale, len(rows) * scale, alpha, bytes(raw)
+
+
+def write_png(path, rows, scale=1):
+    """rows of (r, g, b) or (r, g, b, a); saved with nearest neighbour scaling."""
+    width, height, alpha, raw = png_pixels(rows, scale)
 
     def chunk(kind, data):
         return struct.pack(">I", len(data)) + kind + data + struct.pack(">I", zlib.crc32(kind + data))
     with open(path, "wb") as f:
         f.write(b"\x89PNG\r\n\x1a\n")
         f.write(chunk(b"IHDR", struct.pack(">IIBBBBB", width, height, 8, 6 if alpha else 2, 0, 0, 0)))
-        f.write(chunk(b"IDAT", zlib.compress(bytes(raw), 9)))
+        f.write(chunk(b"IDAT", zlib.compress(raw, 9)))
         f.write(chunk(b"IEND", b""))
     print("ok  ", os.path.relpath(path, ROOT))
+
+
+def read_png(path):
+    """(width, height, has alpha, raw scanlines) of a PNG written by write_png. Compared as
+    pixels, not as files: another zlib can compress the same pixels to other bytes."""
+    with open(path, "rb") as f:
+        data = f.read()
+    assert data[:8] == b"\x89PNG\r\n\x1a\n", path
+    pos, idat, header = 8, b"", None
+    while pos < len(data):
+        length, kind = struct.unpack(">I4s", data[pos:pos + 8])
+        body = data[pos + 8:pos + 8 + length]
+        if kind == b"IHDR":
+            header = struct.unpack(">IIBBBBB", body)
+        elif kind == b"IDAT":
+            idat += body
+        pos += 12 + length
+    width, height, depth, color_type = header[:4]
+    assert depth == 8 and color_type in (2, 6), "%s: not written by write_png" % path
+    return width, height, color_type == 6, zlib.decompress(idat)
 
 
 def crop(rows, x1, y1, x2, y2):
@@ -414,15 +306,13 @@ def crop(rows, x1, y1, x2, y2):
 
 # ---------------- scenarios ----------------
 
-def main():
-    out = sys.argv[1] if len(sys.argv) > 1 else os.path.join(ROOT, "docs", "images")
-    os.makedirs(out, exist_ok=True)
-    renderer = build_renderer()
-    grid = load_remote_script()
+def scenes(renderer, grid):
+    """Every image of docs/images/, as (file name, rows of pixels, scale)."""
+    images = []
 
-    def save_vsn1(name, state, navigable):
+    def vsn1(name, state, navigable):
         frame = render_vsn1(renderer, state._screen_fields(navigable))
-        write_png(os.path.join(out, name), frame, SCALE)
+        images.append((name, frame, SCALE))
         return frame
 
     # A small set: four tracks and two returns, like a sketch in progress.
@@ -450,14 +340,14 @@ def main():
     tracks = [drums, bass, keys, vox, pads, fx]
 
     # 1. Before Live talks to it: the profile's own defaults.
-    write_png(os.path.join(out, "vsn1-startup.png"), render_vsn1(renderer, []), SCALE)
+    images.append(("vsn1-startup.png", render_vsn1(renderer, []), SCALE))
 
     # 2. Tracks mode: the mixer, Bass selected, its volume just touched.
     state, navigable = make_state(grid, tracks, returns, bass, "tracks", touched=7,
                                   playing=True, loop=True)
-    frame = save_vsn1("vsn1-tracks.png", state, navigable)
-    write_png(os.path.join(out, "en16-tracks.png"), en16_picture(en16_leds(grid, state)), 4)
-    write_png(os.path.join(out, "vsn1-header.png"), crop(frame, 0, 0, 320, 66), SCALE)
+    frame = vsn1("vsn1-tracks.png", state, navigable)
+    images.append(("en16-tracks.png", en16_picture(en16_leds(grid, state)), 4))
+    images.append(("vsn1-header.png", crop(frame, 0, 0, 320, 66), SCALE))
 
     # 3. Plugins mode: Live's Reverb on the Vox track, page 2 of 2, Decay Time just touched.
     set_values(reverb.parameters, {
@@ -467,21 +357,29 @@ def main():
         "Reflect Level": 0.55, "Diffuse Level": 0.6, "Dry/Wet": 0.35})
     state, navigable = make_state(grid, tracks, returns, vox, "plugins", device=reverb, bank=1,
                                   touched=3, playing=True, loop=True)
-    save_vsn1("vsn1-plugins.png", state, navigable)
-    write_png(os.path.join(out, "en16-plugins.png"), en16_picture(en16_leds(grid, state)), 4)
+    vsn1("vsn1-plugins.png", state, navigable)
+    images.append(("en16-plugins.png", en16_picture(en16_leds(grid, state)), 4))
 
     # 4. Transport: playing, recording and looping.
     state, navigable = make_state(grid, tracks, returns, drums, "tracks", playing=True,
                                   recording=True, loop=True)
     frame = render_vsn1(renderer, state._screen_fields(navigable))
-    write_png(os.path.join(out, "vsn1-transport.png"), crop(frame, 244, 0, 320, 27), 4)
+    images.append(("vsn1-transport.png", crop(frame, 244, 0, 320, 27), 4))
 
     # 5. A plugin that exposes no parameters yet (needs Configure in Live).
     empty = Device("Pigments", [], "PluginDevice")
     keys_plugin = Track("Keys", 0x5CC8FF, [empty])
     state, navigable = make_state(grid, [drums, bass, keys_plugin, vox, pads, fx], returns,
                                   keys_plugin, "plugins", device=empty)
-    save_vsn1("vsn1-no-parameters.png", state, navigable)
+    vsn1("vsn1-no-parameters.png", state, navigable)
+    return images
+
+
+def main():
+    out = sys.argv[1] if len(sys.argv) > 1 else os.path.join(ROOT, "docs", "images")
+    os.makedirs(out, exist_ok=True)
+    for name, rows, scale in scenes(build_renderer(), load_remote_script()):
+        write_png(os.path.join(out, name), rows, scale)
 
 
 if __name__ == "__main__":

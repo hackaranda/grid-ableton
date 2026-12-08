@@ -134,15 +134,22 @@ Row 2 (`ROW2_ACTIONS`): **Tracks mode** = Track Activator (orange, lit = not mut
 
 ## 8. How to test without the hardware
 
-No unit test suite. `python3 tools/check.py` runs steps 1-3 below; the rest is done by hand for every change:
+`python3 tools/check.py` runs everything below that needs no hardware (about 2 s); GitHub Actions runs it on every push and pull request (`.github/workflows/checks.yml`: macOS with Lua, everything; Windows, the Python tests and the Windows profiles). Run it before every commit.
 
-1. `python3 -I -m py_compile remote_script/Grid_Ableton/*.py grid/make_profiles.py`
-2. Generate into a scratch folder: `python3 -I grid/make_profiles.py /tmp/somewhere` (check_lengths runs here).
-3. Extract each event's Lua from the JSON into files and run `luac -p` on all of them (Homebrew `lua`/`luac`; the Grid runs Lua 5.4/5.5).
-4. **Simulate** Lua in plain `lua` with a mock `self` (stub `ldaf`, `ldt`, `glc`, `gms`, … to record calls) and shared globals: run system 255 setup, jog 8 setup, screen 13 setup, feed `sysexrx_cb` hex strings built like Live's, then run the draw event and assert on the recorded calls. Same idea for EN16 encoders (`midirx_cb` with `{0,176,cc,value}`).
-5. Python logic: extract functions with `ast` and run them against small fake parameter/song objects.
-6. **Screenshots**: `python3 tools/screenshots/make_screenshots.py` renders the VSN1 screen exactly as the hardware does (the profile's real Lua in desktop Lua, replayed with the firmware's own `grid_gui.c`/`grid_font.c`, fetched from grid-fw at a pinned commit; screen fields come from `GridAbleton._screen_fields` with fake Live objects). Compared against a real VSN1 on 2026-10-16: the renders match the hardware. Run it after any screen layout change and look at `docs/images/`; it rewrites the tutorial's images. The EN16 pictures it makes are illustrations.
-7. On the real setup, read Live's `Log.txt` (macOS: `~/Library/Preferences/Ableton/Live <version>/Log.txt`; Windows: `%AppData%\Ableton\Live <version>\Preferences\Log.txt`), lines with `Grid Ableton`: script load time, rotation reports, editor support, mapped parameters per bank.
+1. Every Python file compiles.
+2. The profiles generate for macOS and Windows (`check_lengths` enforces the 909-character limit).
+3. Every event's Lua parses (`luac -p`; Homebrew `lua`; the Grid runs Lua 5.4/5.5).
+4. **`tests/`** (`unittest`, standard library only; Live itself runs Python 3.11, CI uses it too):
+   - `fakes.py`: stand-ins for Live. `FakeLive` gives `_Framework` just enough behaviour that `GridAbleton.__init__` runs unchanged: `send(cc, value)` is MIDI from the Grid (mapped encoders move their parameter like Live's MIDI map, buttons call their listeners), `tick()` is one of Live's ticks (scheduled messages, then `update_display`), `sent`/`cc()`/`screen()` are what the script sent. `demo_song()` is a small set covering both modes. `make_state` builds a `GridAbleton` without `__init__` for the screenshots.
+   - `lua_sim.py`: runs the generated profiles' Lua in desktop `lua` with a mock Grid API that records every call and answers `ind`, `bva`, `gmr`, `eva`. A new API function in the profiles must be added to its `API` list (or as a global, like `gks`).
+   - `test_remote_script.py`: helper functions, then behaviour as the Grid sees it: modes, navigation, pages, encoders and rotation, toggles, keys, jog, SysEx pacing and keepalive, 7-bit SysEx under 256 bytes.
+   - `test_contract.py`: Python and Lua together: what the script sends, fed to the real Lua (screen fields parsed back intact and drawn inside 320x240, EN16 LED states and colors, rotation handshake and each encoder's column, key LEDs, the Plug-in Edit shortcut), every CC the Grid sends handled by the script and the other way round, every Lua event runs without error.
+   - `test_screenshots.py`: renders every image in `docs/images/` again and compares pixels (see 5). A deliberate screen change means regenerating and committing the images.
+   Add a test with every behaviour change; when a test needs something Live does that the fakes lack, extend the fakes, keeping them as small as the script needs.
+5. **Screenshots**: `python3 tools/screenshots/make_screenshots.py` renders the VSN1 screen exactly as the hardware does (the profile's real Lua in desktop Lua, replayed with the firmware's own `grid_gui.c`/`grid_font.c`, fetched from grid-fw at a pinned commit; screen fields come from `GridAbleton._screen_fields` with fake Live objects). Compared against a real VSN1 on 2026-10-16: the renders match the hardware. Run it after any screen layout change and look at `docs/images/`; it rewrites the tutorial's images. The EN16 pictures it makes are illustrations.
+6. On the real setup, read Live's `Log.txt` (macOS: `~/Library/Preferences/Ableton/Live <version>/Log.txt`; Windows: `%AppData%\Ableton\Live <version>\Preferences\Log.txt`), lines with `Grid Ableton`: script load time, rotation reports, editor support, mapped parameters per bank.
+
+The fakes model what the script expects from Live, not Live: passing tests do not prove it works in Live or on the modules (listeners, MIDI map timing, LED colors, hot-plugging). Those still need the hardware.
 
 Always say (in the commit or pull request) what was verified only in simulation and what on real hardware.
 

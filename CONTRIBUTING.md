@@ -36,8 +36,10 @@ After changing the **Remote Script**, deploy and set the control surface to None
    python3 tools/check.py
    ```
 
-   They compile the Python, generate the profiles for macOS and Windows (which enforces the 909-character limit per Lua event) and parse every Lua script with `luac` if it is installed.
-2. If you changed the screen layout, run `python3 tools/screenshots/make_screenshots.py` (needs Lua, a C compiler and git) and check the images in `docs/images/`: they are rendered with the firmware's own drawing code, so they show exactly what the VSN1 will. Commit the updated images with your change.
+   They compile the Python, generate the profiles for macOS and Windows (which enforces the 909-character limit per Lua event), parse every Lua script with `luac`, and run the tests in `tests/`: the Remote Script against fake Live objects, the contract between the Python and Lua sides, and the VSN1 screenshots pixel for pixel. Tests that need Lua or a C compiler are skipped without them, so install Lua 5.4 or later (`brew install lua` on macOS) to run them all. The same checks run on GitHub for every push and pull request, on macOS and Windows.
+
+   Add or update a test with every behaviour change (`AGENTS.md`, section 8, explains the fakes).
+2. If you changed the screen layout, the screenshot test fails until you run `python3 tools/screenshots/make_screenshots.py` (needs Lua, a C compiler and git) and check the images in `docs/images/`: they are rendered with the firmware's own drawing code, so they show exactly what the VSN1 will. Commit the updated images with your change.
 3. Test on real hardware if you can. Check Live's `Log.txt` (lines starting with `Grid Ableton:`) for errors.
 4. In the pull request, say what you tested and how: on hardware (OS, Live version, Grid Editor version, modules) or only in simulation. Both are fine, as long as it is clear which.
 
