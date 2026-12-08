@@ -21,7 +21,7 @@ Read [`AGENTS.md`](AGENTS.md) before changing code. In short:
 ## Setting up
 
 1. Fork and clone the repository.
-2. Run `./deploy.sh`. It installs the Remote Script into Live's User Library and writes the profiles into Grid Editor's configs folder. The paths are macOS defaults: set `LIVE_DIR` and `GRID_DIR` if yours differ (Windows notes in the [README](README.md#windows)).
+2. On macOS, run `./deploy.sh`. It installs the Remote Script into Live's User Library and writes the profiles into Grid Editor's configs folder; set `LIVE_DIR` and `GRID_DIR` if yours are not at the default paths. On Windows `deploy.sh` does not run yet: install by hand as in the [README](README.md#windows), and repeat it after each change.
 3. In Live, pick **Grid_Ableton** as a control surface (Input and Output = Grid). In Grid Editor, load the profiles and press **Store**.
 
 Always edit the files in the repository, never the installed copies: every deploy overwrites them.
@@ -58,7 +58,7 @@ Keep pull requests small and focused: one behaviour change per pull request is m
 - Code, comments and docs are in English.
 - Match the surrounding code: its naming, comment density and idioms. Comments explain *why*, especially when the reason is a platform quirk.
 - Follow the design conventions in `AGENTS.md` (section 9): screen text in white or black, names from Live (no hard-coded plugin labels), the established colors.
-- Update the docs in the same pull request when behaviour changes: the Remote Script README for users, `AGENTS.md` for contributors.
+- Update the docs in the same pull request when behaviour changes: for users the Remote Script README (the reference) and `docs/TUTORIAL.md` (the guided tour, which has its own controls table), for contributors `AGENTS.md`. If the screen changed, regenerate the screenshots too.
 
 ## Curated banks
 

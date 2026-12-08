@@ -8,4 +8,5 @@
 - [ ] Only simulated (say what):
 
 **Docs**
-- [ ] Remote Script README / AGENTS.md updated if behaviour changed
+- [ ] Remote Script README, docs/TUTORIAL.md and AGENTS.md updated if behaviour changed
+- [ ] Screenshots regenerated (`tools/screenshots/make_screenshots.py`) if the screen changed

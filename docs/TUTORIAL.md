@@ -1,6 +1,6 @@
 # Tutorial: playing Live from the Grid
 
-This tutorial walks through a session with Grid Ableton: what the VSN1 screen shows, how the two modes work, and what every key does. It assumes everything is installed as described in the [README](../README.md#install).
+This tutorial walks through a session with Grid Ableton: what the VSN1 screen shows, how the two modes work, and what every key does. It assumes everything is installed as described in the [README](../README.md#install), which covers macOS and Windows.
 
 The VSN1 screenshots are exact: they are rendered from the profile's own Lua with the Grid firmware's drawing code and font, as the 18-bit panel shows them (`tools/screenshots/make_screenshots.py`). The EN16 pictures are illustrations of its LEDs, not photos.
 
@@ -83,7 +83,7 @@ Buttons 1 and 2 move between the devices on the track. Keys 5–7 act on the sel
 
 - **Key 5** switches the device on or off.
 - **Key 6** folds or unfolds it in the device chain.
-- **Key 7** opens or closes the plugin's own window. From Live 12.4.3 on, Live does this directly. On older versions the Grid types Live's *Show/Hide Plug-In Windows* shortcut instead, so Live must be the active app. The first time, macOS may ask you to identify the Grid as a keyboard: just close that window.
+- **Key 7** opens or closes the plugin's own window. On Live versions before 12.4.3 (such as 12.2.5, where this was developed), the Grid types Live's *Show/Hide Plug-In Windows* shortcut (Cmd+Option+P on macOS, Ctrl+Alt+P on Windows), so Live must be the active app. The first time, macOS may ask you to identify the Grid as a keyboard: just close that window. From Live 12.4.3 on, Live should open the window directly (not tested yet).
 
 ## 6. Transport
 
@@ -108,6 +108,5 @@ Click **Configure** in the plugin's title bar in Live, move the controls you wan
 ## 9. Tips
 
 - **Mount the EN16 any way round.** It reports its rotation to Live, so the layout and colors always match what you see. Give it a couple of seconds after plugging it in.
-- **The screen looks stuck or half drawn?** Unplug the VSN1 and plug it back in: at startup it asks Live to send everything again.
-- **Something does not respond?** Live's `Log.txt` has a line starting with `Grid Ableton:` for every bank it maps and every problem it hits (where to find it: [README](../README.md#windows)).
+- **Something does not work?** The README's [Troubleshooting](../README.md#troubleshooting) covers the usual problems (a stuck screen, a missing control surface, a silent key 7) and where to find Live's log.
 - **Want a different layout for a plugin?** Curated banks can group the parameters you use most on the first page: see "Curated banks" in [`CONTRIBUTING.md`](../CONTRIBUTING.md#curated-banks).

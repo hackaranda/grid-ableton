@@ -42,7 +42,7 @@ Devices with more than 16 parameters have several pages ("n/total" next to the p
 
 **Jog.** Turning it moves the cursor in the timeline, playing or stopped, landing on the grid: half a bar per click, or a 16th note per click while you hold it down (`JOG_COARSE_BEATS` / `JOG_FINE_BEATS` in `config.py`). A tap (press and release without turning) sets a play mark at the cursor, shown in Live as a locator named `PLAY`: every stop brings the cursor back there, and the Grid's Play key starts from it. Delete the `PLAY` locator in Live to remove the mark. Holding the jog still for 2 seconds deletes every locator in the set.
 
-Key LEDs follow Live's actual state for what each key does in the current mode. In Plugins mode key 7 opens or closes the selected plugin's own window, like the wrench in its title bar. If your Live version can't do that from a script (before 12.4.3), the key types Show/Hide Plug-In Windows instead (Cmd+Option+P on macOS, Ctrl+Alt+P on Windows), so Live must be the active app; the first time, macOS may ask you to identify the Grid as a keyboard.
+Key LEDs follow Live's actual state for what each key does in the current mode. In Plugins mode key 7 opens or closes the selected plugin's own window, like the wrench in its title bar. If your Live version can't do that from a script (before 12.4.3, such as 12.2.5 where this was developed; the direct way on 12.4.3 and later is not tested yet), the key types Show/Hide Plug-In Windows instead (Cmd+Option+P on macOS, Ctrl+Alt+P on Windows), so Live must be the active app; the first time, macOS may ask you to identify the Grid as a keyboard.
 
 **VSN1 screen.** At the top, the track name and color with Play, Rec and Loop on the right, and under it a strip with every track (the ones buttons 1–2 go through) as a block in its color, the selected one with a white border. Then the plugin band with the device name and its page ("n/total"), and a strip with the devices of the track (light blue when on, gray when off). Below:
 
@@ -53,12 +53,12 @@ At the bottom, the last touched control and its value as Live writes it.
 
 ## Source and installation
 
-The source is the project folder this Remote Script lives in (see the README at its root; tested on macOS only, Windows notes there). Its `deploy.sh` copies this Remote Script to `~/Music/Ableton/User Library/Remote Scripts/Grid_Ableton` and generates the Grid Editor profiles into `~/Documents/grid-userdata/configs/`. Edit the project, never the installed copies: the next deploy overwrites them.
+The source is the project folder this Remote Script lives in (see the README at its root, which covers installing, updating and uninstalling on macOS and Windows; tested on macOS only). On macOS its `deploy.sh` copies this Remote Script to `Remote Scripts/Grid_Ableton` in Live's User Library and generates the Grid Editor profiles; on Windows both are done by hand. Edit the project, never the installed copies: the next deploy overwrites them.
 
 ## 1. Live
 
-1. Run `deploy.sh` in the project folder, then restart Live.
-2. **Settings → Link, Tempo & MIDI**: pick **Grid_Ableton** in a Control Surface slot, with Input and Output = your Grid. Output is required for the screen and LEDs.
+1. Install as described in the project README (`deploy.sh` on macOS, by hand on Windows), then restart Live.
+2. **Settings → Link, Tempo & MIDI**: pick **Grid_Ableton** in a Control Surface slot, with Input and Output = your Grid's port (its name may differ between macOS and Windows). Output is required for the screen and LEDs.
 3. On the Grid input port, turn **Track** and **Remote** off.
 
 ## 2. Grid Editor
@@ -78,5 +78,4 @@ Every time you select a plugin, the script saves its parameters to `dumps/<plugi
 
 ## Troubleshooting
 
-- **Screen doesn't update:** check Output = Grid on the Control Surface. Unplugging and plugging the VSN1 back in makes it ask Live for a full redraw.
-- **Live log:** `~/Library/Preferences/Ableton/Live x.x.x/Log.txt` on macOS (`%AppData%\Ableton\Live x.x.x\Preferences\Log.txt` on Windows), lines starting with `Grid Ableton:`.
+See **Troubleshooting** in the project's [README](../../README.md#troubleshooting): missing control surface or profiles, a screen that doesn't update, key 7, and where Live's log is on macOS and Windows.

@@ -37,7 +37,7 @@ Effort is a rough guess: **S** = an evening, **M** = a few days, **L** = needs d
 ## 5. Other platforms
 
 - **Windows support, tested** (S–M). The code should already work; it needs someone with Windows to test it and report back. See the [README](../README.md#windows).
-- **Cross-platform installer** (S). Replace `deploy.sh` (bash + rsync) with a Python script that finds Live's User Library and Grid Editor's folder on macOS and Windows.
+- **Cross-platform installer** (S). Replace `deploy.sh` (bash + rsync) with a Python script that finds Live's User Library and Grid Editor's folder on macOS and Windows. Today Windows users install by hand: Git for Windows' bash has no rsync, and under WSL `make_profiles.py` sees Linux and picks the macOS shortcut.
 - **Other Live versions** (S). Test on Live 11 and newer Live 12 releases; note what works in the README.
 
 ## 6. Developer experience
