@@ -15,8 +15,8 @@ jobs:
     # renderer's font anti-aliasing could differ by a pixel value on another compiler or CPU.
     runs-on: macos-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
         with:
           python-version: "3.11"  # the Python Live 12 runs Remote Scripts on
       - name: Install Lua
@@ -29,8 +29,8 @@ jobs:
     # for Plug-in Edit). Tests that need Lua or a C compiler are skipped if the runner has none.
     runs-on: windows-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
         with:
           python-version: "3.11"
       - name: Checks
